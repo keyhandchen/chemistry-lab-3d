@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>希妤的實驗室｜國中化學 3D 寫實互動實驗室</title>
+  <script type="module" crossorigin src="./assets/index-FQjX9q5h.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C9ew-P6c.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="header">
+      <div>
+        <div class="title-row">
+          <span style="font-size:26px">🧪</span>
+          <h1>希妤的實驗室</h1>
+          <span class="badge">國中化學 3D 寫實互動</span>
+        </div>
+        <p class="subtitle">自由搭配元素與試劑，在 3D 實驗台近距離旋轉觀察真實玻璃燒杯、火焰光影、結晶長成與微觀分子重組！</p>
+      </div>
+      <div class="tabs">
+        <button id="tab-lab" class="tab-btn active">⚗️ 3D 方程式合成台</button>
+        <button id="tab-pt" class="tab-btn">📋 元素週期表 × 3D 原子</button>
+      </div>
+    </header>
+
+    <!-- Quick Tray -->
+    <section class="card tray">
+      <div class="tray-items">
+        <span style="color:var(--muted); font-weight:600">目前實驗台材料：</span>
+        <span id="tray-a" class="pill">Na 鈉</span>
+        <span style="color:var(--muted); font-weight:700">+</span>
+        <span id="tray-b" class="pill">Cl₂ 氯氣</span>
+      </div>
+      <button id="btn-go-lab" class="btn btn-primary btn-sm">⚡ 切換至 3D 實景動畫</button>
+    </section>
+
+    <!-- ==================== VIEW 1: 3D EQUATION LAB ==================== -->
+    <main id="view-lab" style="display:flex; flex-direction:column; gap:16px;">
+      <div class="lab-top-grid">
+        <!-- Picker -->
+        <div class="card" style="display:flex; flex-direction:column; gap:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:15px">⚗️ 自由搭配反應物</strong>
+            <span style="font-size:12px; color:var(--muted)">支援任意元素價數配平與 24+ 經典實驗</span>
+          </div>
+          <div class="picker-row">
+            <div class="field">
+              <label for="select-a">反應物 A</label>
+              <select id="select-a"></select>
+            </div>
+            <div class="plus-sign">+</div>
+            <div class="field">
+              <label for="select-b">反應物 B（可選無）</label>
+              <select id="select-b"></select>
+            </div>
+            <div class="field">
+              <label for="select-cond">條件</label>
+              <select id="select-cond">
+                <option value="auto">自動最適</option>
+                <option value="room">常溫常壓</option>
+                <option value="heat">🔥 加熱</option>
+                <option value="cat">🧪 催化劑</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button id="btn-run" class="btn btn-primary">🚀 開始 3D 合成實驗</button>
+            <button id="btn-swap" class="btn btn-sm">⇄ 交換 A/B</button>
+            <button id="btn-random" class="btn btn-sm">🎲 隨機經典實驗</button>
+          </div>
+        </div>
+
+        <!-- Presets -->
+        <div class="card">
+          <strong style="font-size:14px">🔥 國中必考經典實驗（點選即看 3D 實景）</strong>
+          <div id="preset-grid" class="preset-wrap"></div>
+        </div>
+      </div>
+
+      <!-- Result + 3D Stage -->
+      <section class="card" style="display:flex; flex-direction:column; gap:14px;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span id="rx-badge" class="badge">化合反應</span>
+            <h2 id="rx-title" style="margin:0; font-size:18px;">鈉與氯氣合成食鹽</h2>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button id="mode-macro" class="btn btn-primary btn-sm">🧪 3D 寫實實驗室</button>
+            <button id="mode-micro" class="btn btn-sm">⚛️ 3D 微觀分子球棍</button>
+            <button id="btn-replay" class="btn btn-sm">🔄 重播反應</button>
+          </div>
+        </div>
+
+        <div class="eq-box">
+          <div id="rx-eq" class="eq-formula"></div>
+          <div id="rx-zh" class="eq-zh"></div>
+        </div>
+
+        <div class="stage-grid">
+          <div class="viewport-wrap">
+            <div id="three-lab-container"></div>
+            <div class="color-widget" aria-live="polite">
+              <div class="temp-header">
+                <span>🎨 燒杯最終色澤</span>
+              </div>
+              <div class="color-row">
+                <span id="color-swatch" class="color-swatch"></span>
+                <span id="color-label" class="color-label">白色立方結晶</span>
+              </div>
+            </div>
+            <div class="temp-widget" aria-live="polite">
+              <div class="temp-header">
+                <span>🌡️ 反應溫度</span>
+                <span id="temp-tag" class="temp-tag">放熱 ↑</span>
+              </div>
+              <div id="temp-value" class="temp-value">25.0 °C</div>
+              <div class="temp-bar-track">
+                <div id="temp-bar-fill" class="temp-bar-fill"></div>
+              </div>
+            </div>
+            <div class="viewport-hud">
+              <span id="hud-mode" class="hud-chip">🧪 3D 實景模式｜12 FPS 慢速清晰觀察</span>
+              <span class="hud-chip">🖱️ 拖曳旋轉 360°｜滾輪縮放</span>
+            </div>
+          </div>
+
+          <div class="info-stack">
+            <div class="info-panel">
+              <h4>📖 國中白話解析</h4>
+              <div id="rx-explain"></div>
+              <div class="divider">
+                <h4>👀 實驗室實際現象</h4>
+                <div id="rx-obs"></div>
+              </div>
+              <div class="divider">
+                <h4>🏠 生活應用與考點</h4>
+                <div id="rx-life"></div>
+              </div>
+            </div>
+
+            <div class="mass-panel">
+              <div class="mass-head">
+                <strong>⚖️ 質量守恆檢查器</strong>
+                <span id="mass-status" style="color:var(--success); font-weight:600;">✓ 左右原子數相等</span>
+              </div>
+              <div id="mass-pills" class="mass-pills"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== VIEW 2: PERIODIC TABLE ==================== -->
+    <main id="view-pt" class="hidden" style="display:flex; flex-direction:column; gap:16px;">
+      <div class="card" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:12px 16px;">
+        <div id="cat-filters" style="display:flex; flex-wrap:wrap; gap:6px;">
+          <button data-cat="all" class="btn btn-primary btn-sm filter-btn">全部 118 元素</button>
+          <button data-cat="alkali" class="btn btn-sm filter-btn cat-alkali">鹼金屬 1A</button>
+          <button data-cat="alkaline" class="btn btn-sm filter-btn cat-alkaline">鹼土金屬 2A</button>
+          <button data-cat="transition" class="btn btn-sm filter-btn cat-transition">過渡金屬</button>
+          <button data-cat="post" class="btn btn-sm filter-btn cat-post">其他金屬</button>
+          <button data-cat="metalloid" class="btn btn-sm filter-btn cat-metalloid">類金屬</button>
+          <button data-cat="nonmetal" class="btn btn-sm filter-btn cat-nonmetal">非金屬</button>
+          <button data-cat="halogen" class="btn btn-sm filter-btn cat-halogen">鹵素 7A</button>
+          <button data-cat="noble" class="btn btn-sm filter-btn cat-noble">惰性氣體 8A</button>
+          <button data-cat="lanthanide" class="btn btn-sm filter-btn cat-lanthanide">鑭系 (57-71)</button>
+          <button data-cat="actinide" class="btn btn-sm filter-btn cat-actinide">錒系 (89-103)</button>
+          <button data-cat="liquid" class="btn btn-sm filter-btn">💧 常溫液態</button>
+          <button data-cat="radioactive" class="btn btn-sm filter-btn">☢ 放射性</button>
+        </div>
+        <span style="font-size:12px; color:var(--muted)">點選任意元素查看 3D 原子模型並加入反應台</span>
+      </div>
+
+      <div class="pt-layout">
+        <div class="card pt-scroll">
+          <div class="pt-grid" style="text-align:center; font-size:11px; color:var(--muted); margin-bottom:6px; font-family:monospace;">
+            <div>1A</div><div>2A</div><div>3B</div><div>4B</div><div>5B</div><div>6B</div><div>7B</div><div>8B</div><div>8B</div><div>8B</div><div>1B</div><div>2B</div><div>3A</div><div>4A</div><div>5A</div><div>6A</div><div>7A</div><div>8A</div>
+          </div>
+          <div id="pt-main" class="pt-grid"></div>
+          <div style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border); display:flex; flex-direction:column; gap:6px;">
+            <div style="font-size:11px; color:var(--muted); font-weight:600;">鑭系元素 (57 La – 71 Lu) 與 錒系元素 (89 Ac – 103 Lr)</div>
+            <div id="pt-fblock" class="pt-grid"></div>
+          </div>
+        </div>
+
+        <aside class="card" style="display:flex; flex-direction:column; gap:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+            <div>
+              <div style="display:flex; gap:6px; align-items:center; font-size:12px;">
+                <span id="el-num" class="pill">#11</span>
+                <span id="el-cat" class="pill">鹼金屬 (1A)</span>
+                <span id="el-state" style="color:var(--muted)">🧊 固態</span>
+              </div>
+              <div style="margin-top:8px; display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;">
+                <span id="el-sym" style="font-size:32px; font-weight:800; font-family:monospace; color:var(--primary)">Na</span>
+                <span id="el-name" style="font-size:22px; font-weight:700;">鈉</span>
+                <span id="el-en" style="font-size:13px; color:var(--muted)">Sodium</span>
+                <button id="btn-speak-el" class="btn btn-sm" style="padding:3px 8px; font-size:11px;" title="先中文後英文發音">🔊 發音</button>
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:11px; color:var(--muted)">常見離子</div>
+              <div id="el-ion" style="font-size:18px; font-weight:700; font-family:monospace; color:var(--primary)">Na⁺</div>
+            </div>
+          </div>
+
+          <div style="position:relative;">
+            <div id="three-bohr-container"></div>
+            <div style="position:absolute; bottom:8px; left:10px; font-size:11px; padding:2px 8px; border-radius:6px; background:rgba(15,23,42,0.82); border:1px solid var(--border);">
+              電子層：<strong id="el-shells" style="font-family:monospace;">2 - 8 - 1</strong>
+            </div>
+            <div style="position:absolute; top:8px; right:10px; font-size:11px; padding:2px 8px; border-radius:6px; background:rgba(15,23,42,0.82); border:1px solid var(--border);">
+              原子量：<strong id="el-mass" style="font-family:monospace;">23.0</strong>
+            </div>
+          </div>
+
+          <div class="info-panel" style="flex:none;">
+            <h4>🎯 國中必考重點</h4>
+            <div id="el-desc"></div>
+            <div class="divider">
+              <h4>🌍 生活在哪裡？</h4>
+              <div id="el-life"></div>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <button id="btn-add-a" class="btn btn-primary btn-sm">➕ 放入反應物 A</button>
+            <button id="btn-add-b" class="btn btn-sm">➕ 放入反應物 B</button>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="app-footer">keyhand協作</footer>
+  </div>
+
+</body>
+</html>
