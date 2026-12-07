@@ -317,17 +317,17 @@ export class ChemistryLab3D {
 
     const latheGeo = new THREE.LatheGeometry(pts, 64);
     const glassMat = new THREE.MeshPhysicalMaterial({
-      color: 0xf4faff,
-      transmission: 0.94,
+      color: 0xe6f4ff,
       transparent: true,
-      opacity: 1.0,
-      roughness: 0.045,
-      metalness: 0.0,
+      opacity: 0.22,
+      roughness: 0.05,
+      metalness: 0.1,
       ior: 1.48,
-      thickness: 0.22,
       clearcoat: 1.0,
-      clearcoatRoughness: 0.03,
-      depthWrite: false
+      clearcoatRoughness: 0.02,
+      envMapIntensity: 1.8,
+      depthWrite: false,
+      side: THREE.FrontSide
     });
     const glassMesh = new THREE.Mesh(latheGeo, glassMat);
     glassMesh.renderOrder = 4;
@@ -352,21 +352,25 @@ export class ChemistryLab3D {
     return group;
   }
 
-  // Realistic liquid volume + glossy curved meniscus ring + ripple rings
-  _createLiquid(radius = 1.095, height = 1.44, color = 0x38bdf8, opacity = 0.44) {
+  // Realistic liquid volume + glossy curved meniscus ring (clearly visible from ALL 360° angles)
+  _createLiquid(radius = 1.095, height = 1.44, color = 0x38bdf8, opacity = 0.72) {
     const group = new THREE.Group();
     const yBottom = 0.162; // cleanly above inner glass floor (0.15)
+    const finalOpacity = Math.max(0.55, Math.min(0.92, opacity + 0.24));
 
     const mat = new THREE.MeshPhysicalMaterial({
       color,
+      emissive: new THREE.Color(color),
+      emissiveIntensity: 0.18,
       transparent: true,
-      opacity,
-      roughness: 0.06,
-      metalness: 0.0,
-      transmission: 0.52,
+      opacity: finalOpacity,
+      roughness: 0.12,
+      metalness: 0.02,
       ior: 1.333,
       clearcoat: 0.9,
-      clearcoatRoughness: 0.04
+      clearcoatRoughness: 0.05,
+      side: THREE.DoubleSide,
+      depthWrite: true
     });
 
     const body = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, height, 48), mat);
@@ -376,20 +380,29 @@ export class ChemistryLab3D {
 
     // Bright translucent meniscus ring where liquid clings to glass
     const menMat = new THREE.MeshPhysicalMaterial({
-      color: 0xffffff,
+      color: new THREE.Color(color).lerp(new THREE.Color(0xffffff), 0.45),
       transparent: true,
-      opacity: 0.42,
-      roughness: 0.05,
+      opacity: 0.65,
+      roughness: 0.06,
       clearcoat: 1.0,
       depthWrite: false
     });
-    const meniscus = new THREE.Mesh(new THREE.TorusGeometry(radius - 0.01, 0.018, 12, 56), menMat);
+    const meniscus = new THREE.Mesh(new THREE.TorusGeometry(radius - 0.01, 0.02, 12, 56), menMat);
     meniscus.rotation.x = Math.PI / 2;
     meniscus.position.y = yBottom + height;
     meniscus.renderOrder = 2;
     group.add(meniscus);
 
-    return { group, mesh: body, meniscus, mat, baseHeight: height, yBottom, surfaceY: yBottom + height };
+    const setLiquidColor = (c, op) => {
+      mat.color.copy(c);
+      mat.emissive.copy(c);
+      menMat.color.copy(c).lerp(new THREE.Color(0xffffff), 0.45);
+      if (typeof op === 'number') {
+        mat.opacity = Math.max(0.55, Math.min(0.94, op + 0.24));
+      }
+    };
+
+    return { group, mesh: body, meniscus, mat, menMat, setLiquidColor, baseHeight: height, yBottom, surfaceY: yBottom + height };
   }
 
   // Realistic Glass Laboratory Pipette (for dripping acid/base/reagent drops)
@@ -712,10 +725,11 @@ export class ChemistryLab3D {
       const startColor = new THREE.Color(0xe0f2fe);
       const pinkColor = new THREE.Color(0xf43f97);
 
+      const curWaterColor = new THREE.Color();
       this.updaters.push((t) => {
         const prog = Math.min(1, t / 5.5);
-        water.mat.color.lerpColors(startColor, pinkColor, prog * 0.85);
-        water.mat.opacity = 0.34 + prog * 0.24;
+        curWaterColor.lerpColors(startColor, pinkColor, prog * 0.9);
+        water.setLiquidColor(curWaterColor, 0.36 + prog * 0.28);
 
         const bx = Math.sin(t * 3.2) * 0.72 * Math.cos(t * 1.1);
         const bz = Math.cos(t * 2.7) * 0.66;
@@ -994,10 +1008,12 @@ export class ChemistryLab3D {
       const midC = new THREE.Color(0xf59e0b);
       const neutralC = new THREE.Color(0x22c55e);
 
+      const curNeutColor = new THREE.Color();
       this.updaters.push((t) => {
         const prog = Math.min(1, t / 4.2);
-        if (prog < 0.5) liq.mat.color.lerpColors(acidC, midC, prog * 2);
-        else liq.mat.color.lerpColors(midC, neutralC, (prog - 0.5) * 2);
+        if (prog < 0.5) curNeutColor.lerpColors(acidC, midC, prog * 2);
+        else curNeutColor.lerpColors(midC, neutralC, (prog - 0.5) * 2);
+        liq.setLiquidColor(curNeutColor, 0.54);
 
         const h = 0.48 + prog * 1.45;
         therm.mercury.scale.y = h;
@@ -1078,10 +1094,11 @@ export class ChemistryLab3D {
         }
       }
 
+      const curBubColor = new THREE.Color();
       this.updaters.push((t) => {
         const prog = Math.min(1, t / 4.2);
-        liq.mat.color.lerpColors(startC, endC, prog);
-        liq.mat.opacity = startOp + (endOp - startOp) * prog;
+        curBubColor.lerpColors(startC, endC, prog);
+        liq.setLiquidColor(curBubColor, startOp + (endOp - startOp) * prog);
         const maxH = isVolcano ? 2.2 : 1.44;
         bubbles.forEach(b => {
           const u = b.userData;
@@ -1199,10 +1216,11 @@ export class ChemistryLab3D {
         growths.push({ mesh: m, delay: i * 0.045 });
       }
 
+      const curRepColor = new THREE.Color();
       this.updaters.push((t) => {
         const prog = Math.min(1, t / 4.4);
-        liq.mat.color.lerpColors(startC, endC, prog);
-        liq.mat.opacity = isSilver ? (0.22 + prog * 0.3) : 0.48;
+        curRepColor.lerpColors(startC, endC, prog);
+        liq.setLiquidColor(curRepColor, isSilver ? (0.3 + prog * 0.34) : 0.54);
         growths.forEach(g => {
           const s = Math.max(0.001, Math.min(1, (t - g.delay) * 1.05));
           g.mesh.scale.setScalar(s);
@@ -1230,10 +1248,11 @@ export class ChemistryLab3D {
       const steam = this._spawnParticles(95, 0xf1f5f9, 0.85, { additive: false, smoke: true, opacity: 0.48 });
       const seeds = Array.from({ length: 95 }, () => ({ ang: Math.random() * Math.PI * 2, r: Math.random() * 0.65, phase: Math.random() }));
 
+      const curSteamColor = new THREE.Color();
       this.updaters.push((t) => {
         const prog = Math.min(1, t / 3.4);
-        liq.mat.color.lerpColors(sC, eC, prog);
-        liq.mat.opacity = 0.3 + prog * 0.36;
+        curSteamColor.lerpColors(sC, eC, prog);
+        liq.setLiquidColor(curSteamColor, 0.34 + prog * 0.38);
         const h = 0.48 + prog * 1.75;
         therm.mercury.scale.y = h;
         therm.mercury.position.y = 0.14 + h * 0.5;

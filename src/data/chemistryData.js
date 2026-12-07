@@ -138,11 +138,99 @@ export const REACTIONS = [
     eqHtml: '4Fe + 3O<span class="chem-sub">2</span> → 2Fe<span class="chem-sub">2</span>O<span class="chem-sub">3</span>',
     zhEq: '鐵 ＋ 氧氣 → 氧化鐵（紅褐色鐵鏽）',
     anim: 'iron_rust',
-    explain: '鐵在潮濕空氣中會慢慢與氧氣結合變成紅褐色、鬆散易剝落的氧化鐵（生鏽）。',
+    explain: '鐵在潮濕空氣中會慢慢氧化變成紅褐色、鬆散易剝落的氧化鐵（Fe₂O₃，即鐵鏽）。註：若是細鐵絲在純氧中劇烈燃燒，則會生成黑色的四氧化三鐵（3Fe + 2O₂ → Fe₃O₄）！',
     obs: '原本銀灰閃亮的鐵棒表面，逐漸從外層蔓延出粗糙的紅褐色鐵鏽顆粒！',
     life: '腳踏車淋雨生鏽就是這個反應；塗油漆、抹油、鍍鋅可以隔絕空氣和水來防鏽。',
     balance: { Fe: [4, 4], O: [6, 6] },
     micro: { reactants: [['Fe'],['Fe'],['Fe'],['Fe'],['O','O'],['O','O'],['O','O']], products: [['Fe','Fe','O','O','O'], ['Fe','Fe','O','O','O']] }
+  },
+  {
+    pair: ['Al', 'O'], type: '化合反應（氧化保護膜）', title: '鋁與氧氣形成緻密氧化鋁保護膜',
+    eqHtml: '4Al + 3O<span class="chem-sub">2</span> → 2Al<span class="chem-sub">2</span>O<span class="chem-sub">3</span>',
+    zhEq: '鋁 ＋ 氧氣 → 氧化鋁（緻密透明保護層）',
+    anim: 'iron_rust',
+    explain: '鋁的活性其實比鐵還大，但鋁與氧氣化合生成的氧化鋁（Al₂O₃）質地非常緻密堅硬，會緊緊包住內部的鋁，阻止氧氣繼續往內腐蝕！',
+    obs: '銀白色鋁片表面迅速生成一層極薄且緻密的灰白色氧化鋁膜，內部金屬完好不生鏽。',
+    life: '這就是為什麼鋁門窗、鋁箔紙與飛機機身明明活性大卻不容易鏽爛的秘密！',
+    balance: { Al: [4, 4], O: [6, 6] },
+    micro: { reactants: [['Al'],['Al'],['Al'],['Al'],['O','O'],['O','O'],['O','O']], products: [['Al','Al','O','O','O'], ['Al','Al','O','O','O']] }
+  },
+  {
+    pair: ['P', 'O'], type: '化合反應（劇烈燃燒）', title: '磷在氧氣中燃燒生成五氧化二磷',
+    eqHtml: '4P + 5O<span class="chem-sub">2</span> <span class="cond-tag">點燃</span>→ 2P<span class="chem-sub">2</span>O<span class="chem-sub">5</span>',
+    zhEq: '磷 ＋ 氧氣 → 五氧化二磷（大量濃密白煙，分子式 P₄O₁₀）',
+    anim: 'mg_flash',
+    explain: '磷在充足氧氣中燃燒會化合成五氧化二磷（簡式 P₂O₅，實際分子為 P₄O₁₀），溶於水呈酸性（生成磷酸）！',
+    obs: '燃燒發出明亮黃白色火焰，並冒出超級濃密的白色煙霧（P₂O₅ 固體微粒）！',
+    life: '煙霧彈與火柴盒摩擦點火都利用了磷容易點燃並產生白煙的特性。',
+    balance: { P: [4, 4], O: [10, 10] },
+    micro: { reactants: [['P'],['P'],['P'],['P'],['O','O'],['O','O'],['O','O'],['O','O'],['O','O']], products: [['P','P','O','O','O','O','O'], ['P','P','O','O','O','O','O']] }
+  },
+  {
+    pair: ['Fe', 'Cl'], type: '化合反應（強氧化）', title: '鐵在氯氣中燃燒生成氯化鐵',
+    eqHtml: '2Fe + 3Cl<span class="chem-sub">2</span> <span class="cond-tag">點燃</span>→ 2FeCl<span class="chem-sub">3</span>',
+    zhEq: '鐵 ＋ 氯氣 → 氯化鐵（+3 價，紅棕色煙）',
+    anim: 'salt_crystal',
+    explain: '氯氣（Cl₂）是極強的氧化劑！所以鐵遇氯氣會直接被氧化到 +3 價變成氯化鐵（FeCl₃），而不是 +2 價的氯化亞鐵（FeCl₂）喔！',
+    obs: '燒紅的鐵絲伸入黃綠色氯氣瓶中劇烈燃燒，冒出大量紅棕色煙霧（氯化鐵固體微粒）。',
+    life: '對比記憶：Fe + 2HCl → FeCl₂（+2 價），但 2Fe + 3Cl₂ → 2FeCl₃（+3 價）！',
+    balance: { Fe: [2, 2], Cl: [6, 6] },
+    micro: { reactants: [['Fe'], ['Fe'], ['Cl','Cl'], ['Cl','Cl'], ['Cl','Cl']], products: [['Fe','Cl','Cl','Cl'], ['Fe','Cl','Cl','Cl']] }
+  },
+  {
+    pair: ['Cu', 'Cl'], type: '化合反應（燃燒）', title: '銅絲在氯氣中燃燒生成氯化銅',
+    eqHtml: 'Cu + Cl<span class="chem-sub">2</span> <span class="cond-tag">點燃</span>→ CuCl<span class="chem-sub">2</span>',
+    zhEq: '銅 ＋ 氯氣 → 氯化銅（棕黃色煙，溶水呈藍綠色）',
+    anim: 'salt_crystal',
+    explain: '紅棕色銅絲加熱後遇到強氧化性的氯氣，會直接化合成 +2 價的氯化銅（CuCl₂）。',
+    obs: '集氣瓶中產生濃密棕黃色煙霧，若加入少量水溶解會變成漂亮的藍綠色溶液！',
+    life: '銅離子（Cu²⁺）的水溶液呈現特有的藍色或藍綠色，是國中常見的離子顯色。',
+    balance: { Cu: [1, 1], Cl: [2, 2] },
+    micro: { reactants: [['Cu'], ['Cl','Cl']], products: [['Cu','Cl','Cl']] }
+  },
+  {
+    pair: ['Ag', 'S'], type: '化合反應（變黑）', title: '銀遇硫化合生成黑色硫化銀',
+    eqHtml: '2Ag + S → Ag<span class="chem-sub">2</span>S',
+    zhEq: '銀 ＋ 硫 → 硫化銀（黑色）',
+    anim: 'copper_oxidize',
+    explain: '銀雖然不容易與氧氣反應，但對「硫」非常敏感！銀原子（+1 價）與硫原子（-2 價）化合會變成黑色的硫化銀（Ag₂S）。',
+    obs: '原本亮銀色的金屬表面逐漸失去光澤、轉變成暗黑色薄膜。',
+    life: '去北投泡硫磺溫泉忘記拔銀飾，銀戒立刻變黑就是生成了硫化銀！古代「銀針驗毒」也是驗出砒霜中混雜的硫化物。',
+    balance: { Ag: [2, 2], S: [1, 1] },
+    micro: { reactants: [['Ag'], ['Ag'], ['S']], products: [['Ag','S','Ag']] }
+  },
+  {
+    pair: ['H', 'Cl'], type: '化合反應（共價鍵）', title: '氫氣在氯氣中燃燒生成氯化氫',
+    eqHtml: 'H<span class="chem-sub">2</span> + Cl<span class="chem-sub">2</span> <span class="cond-tag">點燃</span>→ 2HCl',
+    zhEq: '氫氣 ＋ 氯氣 → 氯化氫氣體（溶於水即為鹽酸）',
+    anim: 'blue_flame',
+    explain: '氫與氯都是非金屬，各共用 1 顆電子形成共價分子 HCl。純 HCl 常溫是無色有刺激味的氣體，極易溶於水變成強酸「鹽酸」！',
+    obs: '氫氣在黃綠色氯氣中安靜燃燒發出「蒼白色火焰」，瓶口遇空氣水氣形成大量白霧。',
+    life: '工業上就是利用氫氣與氯氣化合再溶於水來製造高純度鹽酸！',
+    balance: { H: [2, 2], Cl: [2, 2] },
+    micro: { reactants: [['H','H'], ['Cl','Cl']], products: [['H','Cl'], ['H','Cl']] }
+  },
+  {
+    pair: ['H', 'S'], type: '化合反應（加熱）', title: '氫氣與硫加熱合成硫化氫',
+    eqHtml: 'H<span class="chem-sub">2</span> + S <span class="cond-tag">加熱</span>→ H<span class="chem-sub">2</span>S',
+    zhEq: '氫氣 ＋ 硫 → 硫化氫（具臭雞蛋味氣體）',
+    anim: 'gas_merge',
+    explain: '加熱條件下，氫氣與硫蒸氣共用電子化合成硫化氫（H₂S）共價分子。',
+    obs: '反應瓶中生成無色但帶有強烈「臭雞蛋味」的有毒氣體（溫泉區常聞到的氣味）。',
+    life: '火山口與硫磺溫泉區聞到的臭雞蛋味主要就是微量的硫化氫！',
+    balance: { H: [2, 2], S: [1, 1] },
+    micro: { reactants: [['H','H'], ['S']], products: [['S','H','H']] }
+  },
+  {
+    pair: ['N', 'O'], type: '特殊條件｜放電化合', title: '氮氣與氧氣常溫不反應（閃電高壓才生成 NO）',
+    eqHtml: 'N<span class="chem-sub">2</span> + O<span class="chem-sub">2</span> <span class="cond-tag">高壓放電</span>→ 2NO',
+    zhEq: '氮氣 ＋ 氧氣 → 一氧化氮（僅在閃電或引擎高溫下發生）',
+    anim: 'gas_merge',
+    explain: '空氣中有 78% 氮氣和 21% 氧氣，常溫下因為 N₂ 參鍵超級牢固，兩者完全不會反應！只有在閃電高壓放電或汽車引擎極高溫中，才會化合成一氧化氮（NO）。',
+    obs: '常溫毫無變化；施加高壓電弧放電時，氣體吸收能量化合成無色一氧化氮（遇空氣會再氧化成紅棕色 NO₂）。',
+    life: '大自然的「雷電固氮」就是靠閃電把空氣中的氮變成植物能吸收的硝酸鹽肥料！',
+    balance: { N: [2, 2], O: [2, 2] },
+    micro: { reactants: [['N','N'], ['O','O']], products: [['N','O'], ['N','O']] }
   },
   {
     pair: ['Cu', 'O'], type: '氧化反應', title: '銅受熱氧化變黑',
@@ -304,7 +392,7 @@ export const REACTIONS = [
     zhEq: '二氧化碳 ＋ 水 ⇌ 碳酸（弱酸）',
     anim: 'soda_fizz',
     explain: '二氧化碳高壓打入水中會部分化合成「碳酸」，打開瓶蓋減壓後碳酸又會分解變回氣泡跑出來！',
-    obs: '無數細緻晶亮的氣泡在琥珀色汽水中不斷上升跳動！',
+    obs: '無數細緻晶亮的氣泡在清澈無色碳酸水中不斷上升跳動！',
     life: '可樂、雪碧、氣泡水就是這樣做出來的！冰的汽水比溫的更有氣。',
     balance: { C: [1, 1], O: [3, 3], H: [2, 2] },
     micro: { reactants: [['C','O','O'], ['O','H','H']], products: [['H','H','C','O','O','O']] }
@@ -508,11 +596,94 @@ export function solveReaction(idA, idB, cond) {
     const isMetal = e => ['alkali','alkaline','transition','post','lanthanide','actinide'].includes(e.cat);
     const isMetalloid = e => e.cat === 'metalloid';
     const isNonMetal = e => ['nonmetal','halogen'].includes(e.cat);
+    const NOBLE_METALS = new Set(['Au', 'Pt', 'Ir', 'Os', 'Rh', 'Ru', 'Pd']);
 
-    // Metal OR Metalloid + Nonmetal/Halogen -> Auto cross-valence compound synthesis!
+    // Metal OR Metalloid + Nonmetal/Halogen -> Strict Chemical Validity Checks first!
     if (((isMetal(e1) || isMetalloid(e1)) && isNonMetal(e2)) || ((isMetal(e2) || isMetalloid(e2)) && isNonMetal(e1))) {
       const cation = (isMetal(e1) || isMetalloid(e1)) ? e1 : e2;
       const non = (isMetal(e1) || isMetalloid(e1)) ? e2 : e1;
+
+      // 1) Noble metals (Au, Pt, Ir, Os, Rh, Ru, Pd) & Ag don't directly burn/combine with O2/H2/N2/C
+      if (NOBLE_METALS.has(cation.sym) && ['O', 'H', 'N', 'S', 'C', 'P', 'Se'].includes(non.sym)) {
+        return {
+          type: '不反應（貴金屬極度安定）',
+          title: `${cation.name}（${cation.sym}）活性極低，不與${non.name}直接化合！`,
+          eqHtml: `${cation.sym} + ${non.sym}${subNum(non.diatomic ? 2 : 1)} → ✗ 不直接反應`,
+          zhEq: `「真金不怕火煉」！${cation.name}屬於貴金屬，連高溫加熱也不易與${non.name}化合！`,
+          anim: 'no_reaction',
+          explain: `${cation.name}（${cation.sym}）排在金屬活性表最末端，原子核對電子抓得超緊，不會直接與${non.name}發生氧化或化合反應。`,
+          obs: `即使加熱，${cation.name}依然保持原本閃亮的金屬光澤，毫髮無傷！`,
+          life: '這就是黃金（Au）與白金（Pt）千年不生鏽、適合做高級珠寶與精密電子接點的原因！',
+          balance: {},
+          micro: { reactants: [[cation.sym], non.diatomic ? [non.sym, non.sym] : [non.sym]], products: [[cation.sym], non.diatomic ? [non.sym, non.sym] : [non.sym]] }
+        };
+      }
+      if (cation.sym === 'Ag' && ['O', 'H', 'N', 'C'].includes(non.sym)) {
+        return {
+          type: '不反應（銀活性極小）',
+          title: `銀（Ag）不易與${non.name}直接化合`,
+          eqHtml: `Ag + ${non.sym}${subNum(non.diatomic ? 2 : 1)} → ✗ 不直接反應`,
+          zhEq: `銀的活性極低，常溫與加熱都不易直接與${non.name}化合（但遇硫 S 會變黑成 Ag₂S！）`,
+          anim: 'no_reaction',
+          explain: `銀排在金屬活性表倒數第三（僅次於 Pt、Au），不會在空氣中與氧氣或氮氣直接化合。`,
+          obs: '亮銀色金屬表面無明顯反應；若想看銀變黑，請把反應物 B 換成「硫 S」！',
+          life: '銀飾放久變黑其實不是跟氧氣反應，而是跟空氣或溫泉裡的微量「硫」化合成硫化銀（Ag₂S）！',
+          balance: {},
+          micro: { reactants: [['Ag'], non.diatomic ? [non.sym, non.sym] : [non.sym]], products: [['Ag'], non.diatomic ? [non.sym, non.sym] : [non.sym]] }
+        };
+      }
+
+      // 2) Direct Metal + H2 hydrides only form with active 1A (Li..Cs) and heavy 2A (Ca, Sr, Ba)
+      if (non.sym === 'H' && !['Li', 'Na', 'K', 'Rb', 'Cs', 'Ca', 'Sr', 'Ba'].includes(cation.sym)) {
+        return {
+          type: '常溫不直接化合',
+          title: `${cation.name}與氫氣（H₂）不直接化合`,
+          eqHtml: `${cation.sym} + H<span class="chem-sub">2</span> → ✗ 一般條件下不直接化合`,
+          zhEq: `只有極活潑的鹼金屬／鹼土金屬（如 Na、K、Ca）高溫下才會與 H₂ 形成離子氫化物！`,
+          anim: 'no_reaction',
+          explain: `${cation.name}無法在一般實驗條件下把氫氣分子（H₂）拆開變成氫負離子（H⁻），因此不會直接化合。`,
+          obs: '金屬與氫氣接觸後沒有明顯變化（註：像鈀 Pd 等少數金屬只會物理「吸附」氫氣，不形成一般鹽類）。',
+          life: '想看氫氣精彩的化合反應，可以試試「氫 H + 氧 O（生成水）」或「氫 H + 氯 Cl（生成氯化氫）」！',
+          balance: {},
+          micro: { reactants: [[cation.sym], ['H', 'H']], products: [[cation.sym], ['H', 'H']] }
+        };
+      }
+
+      // 3) Direct Metal + N2 nitrides only form at high temp with very active metals (Li, Mg, Ca, Sr, Ba, Al)
+      if (non.sym === 'N' && !['Li', 'Mg', 'Ca', 'Sr', 'Ba', 'Al'].includes(cation.sym)) {
+        return {
+          type: '常溫不直接化合',
+          title: `氮氣（N₂）超安定，與${cation.name}不易直接反應`,
+          eqHtml: `${cation.sym} + N<span class="chem-sub">2</span> → ✗ 不直接反應`,
+          zhEq: `氮氣分子的參鍵（N≡N）非常牢固，一般條件下不與${cation.name}化合！`,
+          anim: 'no_reaction',
+          explain: `空氣中有 78% 都是氮氣，因為 N₂ 分子的鍵結極強、活性很低，除了鋰、鎂、鈣、鋁在高溫燃燒時能少量生成氮化物外，絕大多數金屬不會跟氮氣直接化合。`,
+          obs: '在氮氣環境中金屬安靜無變化，反而常利用氮氣當「保護氣體」防止金屬氧化！',
+          life: '洋芋片充氮氣保鮮、電子廠充氮防焊點氧化，都是利用氮氣超安定的特性！',
+          balance: {},
+          micro: { reactants: [[cation.sym], ['N', 'N']], products: [[cation.sym], ['N', 'N']] }
+        };
+      }
+
+      // 4) Metal + Carbon -> Do NOT fabricate fake ionic carbides like Fe2C or Na4C!
+      if (non.sym === 'C') {
+        const isSteel = cation.sym === 'Fe';
+        return {
+          type: isSteel ? '高溫冶金｜煉鋼合金' : '常溫不直接化合',
+          title: isSteel ? '鐵與少量碳高溫熔融製成「鋼」' : `${cation.name}與碳（C）常溫不直接化合`,
+          eqHtml: isSteel ? 'Fe + 少量 C <span class="cond-tag">高溫熔融</span>→ 鋼（鐵碳合金）' : `${cation.sym} + C → ✗ 常溫不直接化合`,
+          zhEq: isSteel ? '高溫下把少量碳溶入鐵中可大幅提升硬度，製成建築與工具用的鋼鐵！' : `碳的熔點極高且結構穩定，常溫下不會與${cation.name}直接化合。`,
+          anim: isSteel ? 'alloy_mix' : 'no_reaction',
+          explain: isSteel
+            ? '純鐵其實質地偏軟，高溫煉鋼時加入約 0.03%～2% 的碳形成「鐵碳合金（鋼）」，就能變得無比堅固！'
+            : `碳原子之間以極強的共價鍵連結（如石墨、鑽石），常溫下不會與${cation.name}直接反應。`,
+          obs: isSteel ? '高溫熔爐中鐵水發出耀眼橘紅光，混入碳後冷卻成堅硬鋼材！' : '燒杯中兩者靜置無明顯化學變化。',
+          life: isSteel ? '高樓鋼筋、剪刀、菜刀、鐵軌全都是鐵與碳調配出的「鋼」喔！' : '工業上製備碳化鈣（CaC₂，電石）需要超過 2000°C 的電弧爐才能進行。',
+          balance: {},
+          micro: { reactants: [[cation.sym], ['C']], products: [[cation.sym], ['C']] }
+        };
+      }
+
       const vM = Math.abs(cation.valence) || 2;
       const vN = Math.abs(non.valence) || 1;
       const common = lcm(vM, vN);
@@ -545,8 +716,8 @@ export function solveReaction(idA, idB, cond) {
         eqHtml: `${cPrefix(coefMetal)}${cation.sym} + ${cPrefix(coefNon)}${nonReactHtml} → ${cPrefix(coefProd)}${prodHtml}`,
         zhEq: `${cation.name}（+${vM} 價） ＋ ${non.name}（-${vN} 價） → ${compoundZh}`,
         anim: animType,
-        explain: `【價數交叉法自動配平！】${cation.name}化合價為 +${vM}、${non.name}化合價為 -${vN}，為了讓總電性剛好為 0，必須用 ${subM} 個 ${cation.sym} 配 ${subN} 個 ${non.sym} 組成「${compoundZh}」！`,
-        obs: `${cation.name}與${non.name}發生電子重排並釋放能量，於 3D 燒杯中生成「${compoundZh}」結晶或氧化物！`,
+        explain: `【價數交叉法自動配平！】${cation.name}常見化合價為 +${vM}、${non.name}為 -${vN}，為了讓總電性剛好為 0，必須用 ${subM} 個 ${cation.sym} 配 ${subN} 個 ${non.sym} 組成「${compoundZh}」！`,
+        obs: `${cation.name}與${non.name}發生電子轉移並釋放能量，於 3D 燒杯中生成「${compoundZh}」結晶或氧化物！`,
         life: `命名口訣：「寫在後面的非金屬先唸，中間加『化』字」，所以叫做「${compoundZh}」！`,
         balance: { [cation.sym]: [coefMetal, coefProd * subM], [non.sym]: [coefNon * d, coefProd * subN] },
         micro: {
@@ -577,46 +748,75 @@ export function solveReaction(idA, idB, cond) {
       };
     }
 
-    // Any Nonmetal + Nonmetal -> Auto Covalent Compound Synthesis!
+    // Strict Nonmetal + Nonmetal -> Only chemically valid direct binary covalent syntheses!
     if (isNonMetal(e1) && isNonMetal(e2)) {
-      // Order less electronegative first (H, C, P, N, S, Se, I, Br, Cl, O, F)
-      const enOrder = { H: 1, C: 2, P: 3, Se: 4, S: 5, I: 6, Br: 7, N: 8, Cl: 9, O: 10, F: 11 };
-      const first = (enOrder[e1.sym] || 5) <= (enOrder[e2.sym] || 5) ? e1 : e2;
-      const second = first === e1 ? e2 : e1;
-      const v1 = Math.abs(first.valence) || 2;
-      const v2 = Math.abs(second.valence) || 1;
-      const common = lcm(v1, v2);
-      const sub1 = common / v1;
-      const sub2 = common / v2;
-      const d1 = first.diatomic ? 2 : 1;
-      const d2 = second.diatomic ? 2 : 1;
+      // H + Halogen (F, Br, I, At; Cl is already in REACTIONS) -> 2HX
+      if ((e1.sym === 'H' && e2.cat === 'halogen') || (e2.sym === 'H' && e1.cat === 'halogen')) {
+        const hal = e1.cat === 'halogen' ? e1 : e2;
+        const dHal = hal.diatomic ? 2 : 1;
+        const coefHal = dHal === 2 ? 1 : 2;
+        return {
+          type: '化合反應（共價鍵）',
+          title: `氫氣與${hal.name}合成${hal.name}化氫`,
+          eqHtml: `H<span class="chem-sub">2</span> + ${coefHal > 1 ? coefHal : ''}${hal.sym}${subNum(dHal)} → 2H${hal.sym}`,
+          zhEq: `氫氣 ＋ ${hal.name} → ${hal.name}化氫（溶於水呈酸性）`,
+          anim: 'gas_merge',
+          explain: `氫與 7A 族鹵素「${hal.name}」各共用 1 顆電子形成共價分子 H${hal.sym}，溶於水形成氫${hal.name}酸！`,
+          obs: `反應生成無色刺激性氣體 H${hal.sym}，遇空氣水氣產生白霧。`,
+          life: `鹵素與氫的反應劇烈度依序遞減：F₂（暗處爆炸）> Cl₂（照光或點燃）> Br₂（加熱）> I₂（需持續加熱且可逆）！`,
+          balance: { H: [2, 2], [hal.sym]: [2, 2] },
+          micro: { reactants: [['H','H'], dHal === 2 ? [hal.sym, hal.sym] : [hal.sym], ...(dHal === 1 ? [[hal.sym]] : [])], products: [['H', hal.sym], ['H', hal.sym]] }
+        };
+      }
 
-      // Balance: a F_d1 + b S_d2 -> c F_sub1 S_sub2
-      let coefProd = 1;
-      while ((coefProd * sub1) % d1 !== 0 || (coefProd * sub2) % d2 !== 0) coefProd++;
-      const coef1 = (coefProd * sub1) / d1;
-      const coef2 = (coefProd * sub2) / d2;
+      // C + S -> CS2 (high temp), C + F/Cl -> CF4/CCl4, P + Halogen -> PX3
+      const pairSorted = [e1.sym, e2.sym].sort().join('+');
+      if (pairSorted === 'C+S') {
+        return {
+          type: '化合反應（高溫共價）', title: '碳與硫高溫合成二硫化碳',
+          eqHtml: 'C + 2S <span class="cond-tag">高溫</span>→ CS<span class="chem-sub">2</span>',
+          zhEq: '碳 ＋ 硫 → 二硫化碳（易揮發液體）',
+          anim: 'sulfur_flame',
+          explain: '高溫下 1 顆碳原子與 2 顆硫原子共用電子（結構類似 CO₂），形成直線形的二硫化碳（CS₂）分子！',
+          obs: '高溫反應生成無色、具特殊氣味的易揮發液體二硫化碳。',
+          life: '二硫化碳是很好的有機溶劑，常用來溶解硫磺、橡膠與製造人造絲。',
+          balance: { C: [1, 1], S: [2, 2] },
+          micro: { reactants: [['C'], ['S'], ['S']], products: [['C', 'S', 'S']] }
+        };
+      }
 
-      const cP = c => c > 1 ? String(c) : '';
-      const numZh = { 1: '', 2: '二', 3: '三', 4: '四', 5: '五' };
-      const compZh = `${numZh[sub2] || ''}${second.name}化${numZh[sub1] || ''}${first.name}`;
+      if ((e1.sym === 'P' && e2.cat === 'halogen') || (e2.sym === 'P' && e1.cat === 'halogen')) {
+        const hal = e1.cat === 'halogen' ? e1 : e2;
+        const dHal = hal.diatomic ? 2 : 1;
+        const coefP = dHal === 2 ? 2 : 1;
+        const coefHal = dHal === 2 ? 3 : 3;
+        return {
+          type: '化合反應（共價分子）', title: `磷與${hal.name}合成三${hal.name}化磷`,
+          eqHtml: `${coefP > 1 ? coefP : ''}P + ${coefHal}${hal.sym}${subNum(dHal)} → ${coefP > 1 ? coefP : ''}P${hal.sym}<span class="chem-sub">3</span>`,
+          zhEq: `磷 ＋ ${hal.name} → 三${hal.name}化磷`,
+          anim: 'gas_merge',
+          explain: `磷與適量${hal.name}共用電子化合成三${hal.name}化磷（P${hal.sym}₃）；若${hal.name}過量還會進一步生成五${hal.name}化磷（P${hal.sym}₅）！`,
+          obs: `反應劇烈放熱並產生大量白煙霧。`,
+          life: '三氯化磷是重要的化工原料，用於製造農藥與阻燃劑。',
+          balance: { P: [coefP, coefP], [hal.sym]: [coefHal * dHal, coefP * 3] },
+          micro: { reactants: [['P'], ['P'], [hal.sym, hal.sym], [hal.sym, hal.sym], [hal.sym, hal.sym]], products: [['P', hal.sym, hal.sym, hal.sym], ['P', hal.sym, hal.sym, hal.sym]] }
+        };
+      }
 
+      // Other nonmetal pairs (e.g., Cl2 + O2, C + H2, C + N2, N2 + Cl2) do NOT directly combine!
       return {
-        type: '智慧推導｜共價分子合成',
-        title: `${first.name}與${second.name}共用電子合成「${compZh}」`,
-        eqHtml: `${cP(coef1)}${first.sym}${subNum(d1)} + ${cP(coef2)}${second.sym}${subNum(d2)} → ${cP(coefProd)}${first.sym}${subNum(sub1)}${second.sym}${subNum(sub2)}`,
-        zhEq: `${first.name} ＋ ${second.name} → ${compZh}（共價分子）`,
-        anim: second.sym === 'O' ? 'sulfur_flame' : 'gas_merge',
-        explain: `${first.name}與${second.name}都是非金屬，彼此都不願完全交出電子，於是雙方各出電子「共用（共價鍵）」，依照化合價配平組成穩定的「${compZh}」分子！`,
-        obs: `兩種非金屬在反應瓶中劇烈碰撞重組，釋放能量並生成「${compZh}」！`,
-        life: '非金屬與非金屬之間靠「共用電子對」形成共價鍵，像是水（H₂O）、二氧化碳（CO₂）與氨氣（NH₃）都是共價分子！',
-        balance: { [first.sym]: [coef1 * d1, coefProd * sub1], [second.sym]: [coef2 * d2, coefProd * sub2] },
+        type: '不直接化合',
+        title: `${e1.name}與${e2.name}在一般條件下不直接化合`,
+        eqHtml: `${e1.sym}${subNum(e1.diatomic ? 2 : 1)} + ${e2.sym}${subNum(e2.diatomic ? 2 : 1)} → ✗ 不直接化合`,
+        zhEq: `${e1.name}與${e2.name}無法像金屬配非金屬一樣直接混合化合！`,
+        anim: 'no_reaction',
+        explain: `並不是任意兩種非金屬都能直接混合化合！${e1.name}與${e2.name}的分子鍵結都很強或缺乏直接反應路徑，在一般實驗室中不會直接生成穩定化合物。`,
+        obs: '兩種非金屬混合後靜置無明顯反應。',
+        life: '常見真實的非金屬化合反應包括：H₂+O₂→H₂O、C+O₂→CO₂、S+O₂→SO₂、4P+5O₂→2P₂O₅、H₂+Cl₂→2HCl、N₂+3H₂⇌2NH₃！',
+        balance: {},
         micro: {
-          reactants: [
-            ...Array(Math.min(coef1, 3)).fill(d1 === 2 ? [first.sym, first.sym] : [first.sym]),
-            ...Array(Math.min(coef2, 3)).fill(d2 === 2 ? [second.sym, second.sym] : [second.sym])
-          ],
-          products: Array(Math.min(coefProd, 3)).fill([...Array(Math.min(sub1, 3)).fill(first.sym), ...Array(Math.min(sub2, 4)).fill(second.sym)])
+          reactants: [e1.diatomic ? [e1.sym, e1.sym] : [e1.sym], e2.diatomic ? [e2.sym, e2.sym] : [e2.sym]],
+          products: [e1.diatomic ? [e1.sym, e1.sym] : [e1.sym], e2.diatomic ? [e2.sym, e2.sym] : [e2.sym]]
         }
       };
     }
