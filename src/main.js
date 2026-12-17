@@ -38,7 +38,7 @@ const TEMP_PROFILES = {
   iron_rust: { target: 28, label: '緩慢微放熱', color: '#4ade80' },
   copper_replace: { target: 29, label: '緩慢微放熱', color: '#4ade80' },
   silver_tree: { target: 27, label: '緩慢微放熱', color: '#4ade80' },
-  bubbles_co2: { target: 21, label: '微吸熱 ↓', color: '#38bdf8' },
+  bubbles_co2: { target: 29, label: '微放熱 ↑', color: '#4ade80' },
   volcano_foam: { target: 19, label: '吸熱反應 ↓', color: '#38bdf8' },
   limewater_cloudy: { target: 25.5, label: '近常溫', color: '#4ade80' },
   precipitate_snow: { target: 25.0, label: '常溫沉澱', color: '#4ade80' },
@@ -50,6 +50,7 @@ const TEMP_PROFILES = {
 
 function getFinalColorInfo(rx) {
   if (!rx) return { hex: '#e0f2fe', text: '清澈無色液體' };
+  if (rx.colorInfo) return rx.colorInfo;
   const a = rx.anim;
   if (a === 'neutralize') return { hex: '#22c55e', text: '紅 → 翠綠色（中性 pH 7）' };
   if (a === 'copper_replace') return { hex: '#86efac', text: '深藍 → 淺綠色 FeSO₄ 溶液' };
@@ -92,7 +93,7 @@ function updateColorHUD() {
 
 function updateTemperatureHUD() {
   if (!state.currentRx) return;
-  const prof = TEMP_PROFILES[state.currentRx.anim] || { target: 25.0, label: '常溫', color: '#4ade80' };
+  const prof = state.currentRx.tempProfile || TEMP_PROFILES[state.currentRx.anim] || { target: 25.0, label: '常溫', color: '#4ade80' };
   const startTemp = 25.0;
   // Smooth ease-out curve over ~4.5s of simulation time
   const prog = Math.min(1, lab3D.elapsed / 4.5);
@@ -125,6 +126,34 @@ function updateTemperatureHUD() {
 
 const lab3D = new ChemistryLab3D(document.getElementById('three-lab-container'));
 let bohr3D = null;
+
+// Auto + Manual Theme Switching ('auto' | 'light' | 'dark')
+const lightModeQuery = window.matchMedia('(prefers-color-scheme: light)');
+const THEME_CYCLE = ['auto', 'light', 'dark'];
+const THEME_LABELS = { auto: '🌓 自動', light: '☀️ 淺色', dark: '🌙 深色' };
+let themePref = localStorage.getItem('xiyu-lab-theme') || 'auto';
+if (!THEME_CYCLE.includes(themePref)) themePref = 'auto';
+
+function applyTheme() {
+  const isLight = themePref === 'light' || (themePref === 'auto' && lightModeQuery.matches);
+  document.documentElement.dataset.theme = isLight ? 'light' : 'dark';
+  lab3D.setTheme(isLight);
+  const btn = document.getElementById('btn-theme');
+  if (btn) btn.textContent = THEME_LABELS[themePref];
+}
+
+applyTheme();
+if (lightModeQuery.addEventListener) {
+  lightModeQuery.addEventListener('change', () => {
+    if (themePref === 'auto') applyTheme();
+  });
+}
+document.getElementById('btn-theme')?.addEventListener('click', () => {
+  const nextIdx = (THEME_CYCLE.indexOf(themePref) + 1) % THEME_CYCLE.length;
+  themePref = THEME_CYCLE[nextIdx];
+  localStorage.setItem('xiyu-lab-theme', themePref);
+  applyTheme();
+});
 
 function ensureBohr3D() {
   if (!bohr3D) {

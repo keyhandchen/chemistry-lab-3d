@@ -242,28 +242,24 @@ export class ChemistryLab3D {
   }
 
   _buildLabEnvironment() {
-    // Matte dark epoxy resin laboratory benchtop
-    const bench = new THREE.Mesh(
-      new THREE.BoxGeometry(28, 0.6, 18),
-      new THREE.MeshStandardMaterial({
-        map: createBenchTexture(),
-        roughness: 0.34,
-        metalness: 0.06
-      })
-    );
+    // Matte epoxy resin laboratory benchtop
+    this.benchMat = new THREE.MeshStandardMaterial({
+      map: createBenchTexture(),
+      roughness: 0.34,
+      metalness: 0.06
+    });
+    const bench = new THREE.Mesh(new THREE.BoxGeometry(28, 0.6, 18), this.benchMat);
     bench.position.set(0, -0.3, 0);
     bench.receiveShadow = true;
     this.envGroup.add(bench);
 
     // Clean beveled ceramic heat-resistant mat directly under apparatus
-    const coaster = new THREE.Mesh(
-      new THREE.CylinderGeometry(1.92, 2.02, 0.068, 64),
-      new THREE.MeshStandardMaterial({
-        color: 0x1e2736,
-        roughness: 0.68,
-        metalness: 0.08
-      })
-    );
+    this.coasterMat = new THREE.MeshStandardMaterial({
+      color: 0x1e2736,
+      roughness: 0.68,
+      metalness: 0.08
+    });
+    const coaster = new THREE.Mesh(new THREE.CylinderGeometry(1.92, 2.02, 0.068, 64), this.coasterMat);
     coaster.position.set(0, 0.034, 0);
     coaster.receiveShadow = true;
     this.envGroup.add(coaster);
@@ -481,6 +477,18 @@ export class ChemistryLab3D {
     points.renderOrder = 6;
     this.stageGroup.add(points);
     return { points, positions, mat };
+  }
+
+  setTheme(isLight) {
+    const bgHex = isLight ? 0xe2e8f0 : 0x090e18;
+    this.scene.background.setHex(bgHex);
+    if (this.scene.fog) this.scene.fog.color.setHex(bgHex);
+    if (this.benchMat) {
+      this.benchMat.color.setHex(isLight ? 0xcbd5e1 : 0xffffff);
+    }
+    if (this.coasterMat) {
+      this.coasterMat.color.setHex(isLight ? 0x94a3b8 : 0x1e2736);
+    }
   }
 
   setMode(mode) {
