@@ -107,17 +107,90 @@ function createBenchTexture() {
   const ctx = c.getContext('2d');
   ctx.fillStyle = '#111722';
   ctx.fillRect(0, 0, 512, 512);
-  for (let i = 0; i < 4800; i++) {
+  for (let i = 0; i < 4200; i++) {
     const x = Math.random() * 512;
     const y = Math.random() * 512;
-    const v = 20 + Math.floor(Math.random() * 24);
+    const v = 22 + Math.floor(Math.random() * 26);
     ctx.fillStyle = `rgba(${v},${v + 5},${v + 12},0.32)`;
     ctx.fillRect(x, y, 2, 2);
   }
+  // Subtle lab bench tile seam for spatial depth
+  ctx.strokeStyle = 'rgba(255,255,255,0.025)';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(0, 0, 512, 512);
   const tex = new THREE.CanvasTexture(c);
   tex.wrapS = THREE.RepeatWrapping;
   tex.wrapT = THREE.RepeatWrapping;
   tex.repeat.set(5, 5);
+  return tex;
+}
+
+function createCoasterTexture() {
+  const c = document.createElement('canvas');
+  c.width = 512;
+  c.height = 512;
+  const ctx = c.getContext('2d');
+  const cx = 256, cy = 256;
+  const g = ctx.createRadialGradient(cx, cy, 18, cx, cy, 250);
+  g.addColorStop(0.0, '#1a2333');
+  g.addColorStop(0.62, '#222d40');
+  g.addColorStop(0.92, '#182130');
+  g.addColorStop(1.0, '#2a374f');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 512, 512);
+  // Subtle concentric ceramic rings
+  ctx.strokeStyle = 'rgba(255,255,255,0.045)';
+  ctx.lineWidth = 1.5;
+  for (let r = 80; r <= 230; r += 30) {
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.needsUpdate = true;
+  return tex;
+}
+
+function createSoftGlowTexture() {
+  const c = document.createElement('canvas');
+  c.width = 256;
+  c.height = 256;
+  const ctx = c.getContext('2d');
+  const g = ctx.createRadialGradient(128, 128, 6, 128, 128, 124);
+  g.addColorStop(0.0, 'rgba(255,255,255,0.55)');
+  g.addColorStop(0.45, 'rgba(255,255,255,0.22)');
+  g.addColorStop(1.0, 'rgba(255,255,255,0.0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 256, 256);
+  const tex = new THREE.CanvasTexture(c);
+  tex.needsUpdate = true;
+  return tex;
+}
+
+function createGlassSheenTexture() {
+  const c = document.createElement('canvas');
+  c.width = 512;
+  c.height = 256;
+  const ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, 512, 256);
+  // Studio softbox vertical reflection streaks on curved glass
+  const g1 = ctx.createLinearGradient(70, 0, 140, 0);
+  g1.addColorStop(0, 'rgba(255,255,255,0)');
+  g1.addColorStop(0.45, 'rgba(255,255,255,0.26)');
+  g1.addColorStop(0.7, 'rgba(255,255,255,0.06)');
+  g1.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = g1;
+  ctx.fillRect(70, 8, 70, 240);
+
+  const g2 = ctx.createLinearGradient(355, 0, 400, 0);
+  g2.addColorStop(0, 'rgba(186,230,253,0)');
+  g2.addColorStop(0.5, 'rgba(186,230,253,0.18)');
+  g2.addColorStop(1, 'rgba(186,230,253,0)');
+  ctx.fillStyle = g2;
+  ctx.fillRect(355, 16, 45, 224);
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.needsUpdate = true;
   return tex;
 }
 
@@ -220,6 +293,9 @@ export class ChemistryLab3D {
     this.flameTex = createFlameTexture();
     this.smokeTex = createWispySmokeTexture();
     this.beakerScaleTex = createBeakerScaleTexture();
+    this.glassSheenTex = createGlassSheenTexture();
+    this.softGlowTex = createSoftGlowTexture();
+    this.isLightTheme = false;
 
     // Clean Lab Bench Environment (NO cluttering background bottles!)
     this.envGroup = new THREE.Group();
@@ -255,19 +331,34 @@ export class ChemistryLab3D {
 
     // Clean beveled ceramic heat-resistant mat directly under apparatus
     this.coasterMat = new THREE.MeshStandardMaterial({
-      color: 0x1e2736,
-      roughness: 0.68,
-      metalness: 0.08
+      map: createCoasterTexture(),
+      color: 0xffffff,
+      roughness: 0.56,
+      metalness: 0.1
     });
     const coaster = new THREE.Mesh(new THREE.CylinderGeometry(1.92, 2.02, 0.068, 64), this.coasterMat);
     coaster.position.set(0, 0.034, 0);
     coaster.receiveShadow = true;
     this.envGroup.add(coaster);
 
+    // Soft ambient contact glow/caustic ring on coaster (matches liquid/reaction color)
+    this.causticMat = new THREE.MeshBasicMaterial({
+      map: this.softGlowTex,
+      color: 0x38bdf8,
+      transparent: true,
+      opacity: 0.18,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending
+    });
+    const caustic = new THREE.Mesh(new THREE.PlaneGeometry(3.15, 3.15), this.causticMat);
+    caustic.rotation.x = -Math.PI / 2;
+    caustic.position.y = 0.071;
+    this.envGroup.add(caustic);
+
     // Subtle metallic trim ring on coaster
     const trim = new THREE.Mesh(
-      new THREE.TorusGeometry(1.91, 0.012, 12, 64),
-      new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.75, roughness: 0.3 })
+      new THREE.TorusGeometry(1.91, 0.015, 12, 64),
+      new THREE.MeshStandardMaterial({ color: 0x64748b, metalness: 0.85, roughness: 0.24 })
     );
     trim.rotation.x = Math.PI / 2;
     trim.position.y = 0.069;
@@ -329,16 +420,50 @@ export class ChemistryLab3D {
     glassMesh.renderOrder = 4;
     group.add(glassMesh);
 
+    // Crisp rim specular ring at beaker lip for studio glassware polish
+    const lipRing = new THREE.Mesh(
+      new THREE.TorusGeometry(radius + 0.02, 0.016, 10, 56),
+      new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        emissive: 0xbae6fd,
+        emissiveIntensity: 0.2,
+        transparent: true,
+        opacity: 0.52,
+        roughness: 0.08,
+        metalness: 0.35
+      })
+    );
+    lipRing.rotation.x = Math.PI / 2;
+    lipRing.position.y = yBase + height + 0.018;
+    lipRing.renderOrder = 5;
+    group.add(lipRing);
+
+    // Soft studio softbox vertical reflection streaks on outer glass (zero render-pass cost)
+    const sheenMesh = new THREE.Mesh(
+      new THREE.CylinderGeometry(radius + 0.008, radius + 0.008, height * 0.9, 40, 1, true),
+      new THREE.MeshBasicMaterial({
+        map: this.glassSheenTex,
+        transparent: true,
+        opacity: this.isLightTheme ? 0.42 : 0.72,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending
+      })
+    );
+    sheenMesh.position.y = yBase + height * 0.5;
+    sheenMesh.renderOrder = 6;
+    group.add(sheenMesh);
+
     // Subtle silkscreen volumetric graduation scale wrapped cleanly on outer wall
-    const scaleMat = new THREE.MeshBasicMaterial({
+    this.scaleMat = new THREE.MeshBasicMaterial({
       map: this.beakerScaleTex,
+      color: this.isLightTheme ? 0x334155 : 0xf1f5f9,
       transparent: true,
-      opacity: 0.82,
+      opacity: this.isLightTheme ? 0.72 : 0.85,
       depthWrite: false
     });
     const scaleMesh = new THREE.Mesh(
       new THREE.CylinderGeometry(radius + 0.004, radius + 0.004, height * 0.84, 48, 1, true),
-      scaleMat
+      this.scaleMat
     );
     scaleMesh.position.y = yBase + height * 0.5;
     scaleMesh.rotation.y = Math.PI;
@@ -393,19 +518,21 @@ export class ChemistryLab3D {
       mat.color.copy(c);
       mat.emissive.copy(c);
       menMat.color.copy(c).lerp(new THREE.Color(0xffffff), 0.45);
+      if (this.causticMat) this.causticMat.color.copy(c);
       if (typeof op === 'number') {
         mat.opacity = Math.max(0.55, Math.min(0.94, op + 0.24));
       }
     };
+    if (this.causticMat) this.causticMat.color.setHex(color);
 
     return { group, mesh: body, meniscus, mat, menMat, setLiquidColor, baseHeight: height, yBottom, surfaceY: yBottom + height };
   }
 
-  // Realistic Glass Laboratory Pipette (for dripping acid/base/reagent drops)
+  // Realistic Glass Laboratory Pipette (crisp lightweight glass, zero transmission pass cost)
   _createPipette(x = -0.22, tipY = 2.75) {
     const g = new THREE.Group();
     const glassMat = new THREE.MeshPhysicalMaterial({
-      color: 0xf8fafc, transmission: 0.9, roughness: 0.05, ior: 1.5, transparent: true
+      color: 0xf1f5f9, transparent: true, opacity: 0.34, roughness: 0.06, metalness: 0.08, clearcoat: 1.0, envMapIntensity: 1.8
     });
     const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.065, 1.0, 20), glassMat);
     stem.position.y = 0.85;
@@ -422,11 +549,11 @@ export class ChemistryLab3D {
     return g;
   }
 
-  // Detailed Glass Laboratory Thermometer with rising mercury column
+  // Detailed Glass Laboratory Thermometer with rising mercury column (fast lightweight glass)
   _createThermometer(x = 0.56, yBase = 0.34) {
     const g = new THREE.Group();
     const tubeMat = new THREE.MeshPhysicalMaterial({
-      color: 0xffffff, transmission: 0.88, roughness: 0.06, ior: 1.5, transparent: true, clearcoat: 1.0
+      color: 0xf8fafc, transparent: true, opacity: 0.28, roughness: 0.06, metalness: 0.08, clearcoat: 1.0, envMapIntensity: 1.9, depthWrite: false
     });
     const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.056, 0.056, 2.8, 20), tubeMat);
     tube.position.y = 1.44;
@@ -480,6 +607,7 @@ export class ChemistryLab3D {
   }
 
   setTheme(isLight) {
+    this.isLightTheme = isLight;
     const bgHex = isLight ? 0xe2e8f0 : 0x090e18;
     this.scene.background.setHex(bgHex);
     if (this.scene.fog) this.scene.fog.color.setHex(bgHex);
@@ -487,7 +615,14 @@ export class ChemistryLab3D {
       this.benchMat.color.setHex(isLight ? 0xcbd5e1 : 0xffffff);
     }
     if (this.coasterMat) {
-      this.coasterMat.color.setHex(isLight ? 0x94a3b8 : 0x1e2736);
+      this.coasterMat.color.setHex(isLight ? 0xcbd5e1 : 0xffffff);
+    }
+    if (this.scaleMat) {
+      this.scaleMat.color.setHex(isLight ? 0x334155 : 0xf1f5f9);
+      this.scaleMat.opacity = isLight ? 0.72 : 0.85;
+    }
+    if (this.causticMat) {
+      this.causticMat.opacity = isLight ? 0.12 : 0.22;
     }
   }
 
@@ -561,11 +696,15 @@ export class ChemistryLab3D {
       // 56 glossy translucent cubic NaCl crystals growing in organic clusters
       const crystalMat = new THREE.MeshPhysicalMaterial({
         color: 0xf8fafc,
+        emissive: 0xe0f2fe,
+        emissiveIntensity: 0.14,
         roughness: 0.08,
-        metalness: 0.02,
-        transmission: 0.48,
-        ior: 1.54,
-        clearcoat: 1.0
+        metalness: 0.08,
+        transparent: true,
+        opacity: 0.88,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.04,
+        envMapIntensity: 1.7
       });
       const crystals = [];
       for (let i = 0; i < 56; i++) {
@@ -644,7 +783,7 @@ export class ChemistryLab3D {
 
       // 48 realistic condensing 3D water droplets sliding down inner glass wall
       const dropMat = new THREE.MeshPhysicalMaterial({
-        color: 0xe0f2fe, transmission: 0.92, roughness: 0.03, ior: 1.333, clearcoat: 1.0
+        color: 0xe0f2fe, emissive: 0x38bdf8, emissiveIntensity: 0.15, transparent: true, opacity: 0.72, roughness: 0.04, clearcoat: 1.0, envMapIntensity: 2.0
       });
       const drops = [];
       for (let i = 0; i < 48; i++) {
@@ -1001,7 +1140,7 @@ export class ChemistryLab3D {
 
       const drop = new THREE.Mesh(
         new THREE.SphereGeometry(0.052, 16, 16),
-        new THREE.MeshPhysicalMaterial({ color: 0xe0f2fe, transmission: 0.9, roughness: 0.03, ior: 1.33 })
+        new THREE.MeshPhysicalMaterial({ color: 0xe0f2fe, emissive: 0x38bdf8, emissiveIntensity: 0.18, transparent: true, opacity: 0.78, roughness: 0.04, clearcoat: 1.0, envMapIntensity: 1.8 })
       );
       drop.scale.set(0.85, 1.35, 0.85);
       this.stageGroup.add(drop);
@@ -1076,7 +1215,7 @@ export class ChemistryLab3D {
       }
 
       const bubbleMat = new THREE.MeshPhysicalMaterial({
-        color: 0xffffff, transmission: 0.86, roughness: 0.04, ior: 1.33, transparent: true, opacity: 0.82, clearcoat: 1.0
+        color: 0xffffff, emissive: 0xe0f2fe, emissiveIntensity: 0.18, roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.56, clearcoat: 1.0, envMapIntensity: 2.0, depthWrite: false
       });
       const bCount = isVolcano ? 78 : 56;
       const bubbles = [];
@@ -1311,7 +1450,7 @@ export class ChemistryLab3D {
       const shield = new THREE.Mesh(
         new THREE.SphereGeometry(0.92, 36, 36),
         new THREE.MeshPhysicalMaterial({
-          color: 0xf472b6, transmission: 0.78, transparent: true, opacity: 0.45, roughness: 0.08, emissive: 0xec4899, emissiveIntensity: 0.35
+          color: 0xf472b6, transparent: true, opacity: 0.28, roughness: 0.08, clearcoat: 1.0, emissive: 0xec4899, emissiveIntensity: 0.42, envMapIntensity: 1.8, depthWrite: false
         })
       );
       shield.position.copy(core.position);
