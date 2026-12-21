@@ -173,6 +173,58 @@ body {
 .plus-sign { font-size: 20px; font-weight: 700; color: var(--muted); padding-bottom: 6px; text-align: center; }
 
 .preset-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.btn-danger-preset {
+  border-color: rgba(239, 68, 68, 0.45);
+  background: rgba(239, 68, 68, 0.1);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.btn-danger-preset:hover {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.2);
+}
+.btn-tip-preset {
+  border-color: rgba(34, 197, 94, 0.45);
+  background: rgba(34, 197, 94, 0.1);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.btn-tip-preset:hover {
+  border-color: #22c55e;
+  background: rgba(34, 197, 94, 0.2);
+}
+.btn-myth-preset {
+  border-color: rgba(56, 189, 248, 0.45);
+  background: rgba(56, 189, 248, 0.1);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.btn-myth-preset:hover {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.2);
+}
+.danger-icon {
+  font-size: 1.4em;
+  line-height: 1;
+  display: inline-block;
+  vertical-align: middle;
+}
+.danger-icon-lg {
+  font-size: 1.55em;
+}
+.badge-danger {
+  background: rgba(239, 68, 68, 0.18) !important;
+  color: #f87171 !important;
+  border-color: rgba(239, 68, 68, 0.5) !important;
+  font-size: 13px !important;
+  padding: 4px 12px !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
 
 /* Equation Banner */
 .eq-box {
@@ -229,6 +281,49 @@ body {
   border: 1px solid var(--border);
   color: var(--fg);
   backdrop-filter: blur(6px);
+}
+
+.danger-overlay {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 18px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: 0.12em;
+  backdrop-filter: blur(8px);
+  border: 2px solid transparent;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+.danger-overlay-icon {
+  font-size: 1.25em;
+  line-height: 1;
+}
+.danger-level-high {
+  background: rgba(185, 28, 28, 0.88);
+  color: #ffffff;
+  border-color: #fca5a5;
+  animation: dangerPulse 1.6s ease-in-out infinite;
+}
+.danger-level-warn {
+  background: rgba(217, 119, 6, 0.9);
+  color: #ffffff;
+  border-color: #fde68a;
+  animation: dangerPulse 2.2s ease-in-out infinite;
+}
+@keyframes dangerPulse {
+  0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.96; }
+  50% { transform: translateX(-50%) scale(1.06); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .danger-level-high, .danger-level-warn { animation: none; }
 }
 
 .color-widget {

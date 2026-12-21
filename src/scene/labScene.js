@@ -1286,9 +1286,17 @@ export class ChemistryLab3D {
       mound.scale.y = 0.02;
       this.stageGroup.add(mound);
 
+      const endLiqC = rx.liquidEndColor !== undefined ? new THREE.Color(rx.liquidEndColor) : null;
+      const startLiqC = new THREE.Color(0xf8fafc);
+      const curLiqC = new THREE.Color();
       this.updaters.push((t) => {
         const prog = Math.min(1, t / 4.5);
-        liq.mat.opacity = 0.18 + prog * (anim === 'limewater_cloudy' ? 0.56 : 0.3);
+        if (endLiqC) {
+          curLiqC.lerpColors(startLiqC, endLiqC, prog);
+          liq.setLiquidColor(curLiqC, 0.25 + prog * 0.55);
+        } else {
+          liq.mat.opacity = 0.18 + prog * (anim === 'limewater_cloudy' ? 0.56 : 0.3);
+        }
         mound.scale.y = 0.05 + prog * 0.95;
         mound.position.y = 0.17 + 0.14 * mound.scale.y;
 
@@ -1413,6 +1421,59 @@ export class ChemistryLab3D {
           pos[i * 3 + 2] = Math.sin(s.ang + t * 0.7) * (s.r + age * 0.52);
         }
         steam.points.geometry.attributes.position.needsUpdate = true;
+      });
+
+    } else if (anim === 'toxic_gas') {
+      const beaker = this._createBeaker(1.18, 2.42);
+      this.stageGroup.add(beaker);
+
+      const gasHex = rx.gasColor ?? 0xa3e635;
+      const endLiqHex = rx.liquidEndColor ?? 0xd9f99d;
+      const liq = this._createLiquid(1.095, 1.38, 0xe0f2fe, 0.36);
+      this.stageGroup.add(liq.group);
+      const sC = new THREE.Color(0xe0f2fe);
+      const eC = new THREE.Color(endLiqHex);
+
+      // Rising fine bubbles inside reacting cleaning solution
+      const bubMat = new THREE.MeshPhysicalMaterial({
+        color: 0xffffff, emissive: gasHex, emissiveIntensity: 0.28, roughness: 0.06, transparent: true, opacity: 0.62, depthWrite: false
+      });
+      const bubbles = [];
+      for (let i = 0; i < 42; i++) {
+        const b = new THREE.Mesh(new THREE.SphereGeometry(0.032 + Math.random() * 0.038, 12, 12), bubMat);
+        b.userData = { ang: Math.random() * Math.PI * 2, rad: Math.random() * 0.86, spd: 0.7 + Math.random() * 0.7, phase: Math.random() };
+        this.stageGroup.add(b);
+        bubbles.push(b);
+      }
+
+      // Billowing toxic fume cloud escaping above the beaker rim
+      const fumes = this._spawnParticles(110, gasHex, 0.92, { additive: false, smoke: true, opacity: 0.56 });
+      const seeds = Array.from({ length: 110 }, () => ({ ang: Math.random() * Math.PI * 2, r: Math.random() * 0.72, phase: Math.random() }));
+
+      this.rxLight.color.setHex(gasHex);
+      this.rxLight.position.set(0, 1.9, 0);
+      const curCol = new THREE.Color();
+      this.updaters.push((t) => {
+        const prog = Math.min(1, t / 3.8);
+        curCol.lerpColors(sC, eC, prog);
+        liq.setLiquidColor(curCol, 0.4 + prog * 0.26);
+        this.rxLight.intensity = 2.6 + Math.sin(t * 7) * 0.85;
+
+        bubbles.forEach(b => {
+          const u = b.userData;
+          const age = (t * u.spd + u.phase) % 1;
+          b.position.set(Math.cos(u.ang + t * 1.2) * u.rad, 0.26 + age * 1.24, Math.sin(u.ang + t * 1.2) * u.rad);
+        });
+
+        const pos = fumes.positions;
+        for (let i = 0; i < 110; i++) {
+          const s = seeds[i];
+          const age = (t * 0.62 + s.phase) % 1;
+          pos[i * 3] = Math.cos(s.ang + t * 0.6) * (s.r * (0.45 + age * 1.05));
+          pos[i * 3 + 1] = 1.48 + age * 2.15;
+          pos[i * 3 + 2] = Math.sin(s.ang + t * 0.6) * (s.r * (0.45 + age * 1.05));
+        }
+        fumes.points.geometry.attributes.position.needsUpdate = true;
       });
 
     } else if (anim === 'alloy_mix') {

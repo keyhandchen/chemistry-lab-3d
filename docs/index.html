@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>希妤的實驗室｜國中化學 3D 寫實互動實驗室</title>
-  <script type="module" crossorigin src="./assets/index-f5JFsnlQ.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DKrKD__Y.css">
+  <script type="module" crossorigin src="./assets/index-Cv7Q_eUv.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BZAhZg25.css">
 </head>
 <body>
   <div class="app-shell">
@@ -76,9 +76,25 @@
         </div>
 
         <!-- Presets -->
-        <div class="card">
-          <strong style="font-size:14px">🔥 國中必考經典實驗（點選即看 3D 實景）</strong>
-          <div id="preset-grid" class="preset-wrap"></div>
+        <div class="card" style="display:flex; flex-direction:column; gap:12px;">
+          <div>
+            <strong style="font-size:14px">🔥 國中必考經典實驗（點選即看 3D 實景）</strong>
+            <div id="preset-grid" class="preset-wrap"></div>
+          </div>
+          <div style="padding-top:10px; border-top:1px solid var(--border);">
+            <strong style="font-size:14px; color:#f87171; display:inline-flex; align-items:center; gap:6px;">
+              <span class="danger-icon danger-icon-lg">⚠️</span>
+              居家清潔危險混用警示（做家事千萬別亂混！）
+            </strong>
+            <div id="cleaning-preset-grid" class="preset-wrap"></div>
+          </div>
+          <div style="padding-top:10px; border-top:1px solid var(--border);">
+            <strong style="font-size:14px; color:#22c55e; display:inline-flex; align-items:center; gap:6px;">
+              <span class="danger-icon">✅</span>
+              食用級實用清潔撇步 & 迷思破解
+            </strong>
+            <div id="tip-preset-grid" class="preset-wrap"></div>
+          </div>
         </div>
       </div>
 
@@ -104,6 +120,10 @@
         <div class="stage-grid">
           <div class="viewport-wrap">
             <div id="three-lab-container"></div>
+            <div id="danger-overlay" class="danger-overlay hidden" role="alert" aria-live="assertive">
+              <span id="danger-overlay-icon" class="danger-overlay-icon">☠</span>
+              <span id="danger-overlay-text" class="danger-overlay-text">危險</span>
+            </div>
             <div class="color-widget" aria-live="polite">
               <div class="temp-header">
                 <span>🎨 燒杯最終色澤</span>

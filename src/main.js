@@ -1,6 +1,6 @@
 import './style.css';
 import {
-  CAT_NAMES, ELEMENTS, EL_MAP, REAGENTS, REAGENT_MAP, PRESETS, ATOM_HEX_CSS, solveReaction
+  CAT_NAMES, ELEMENTS, EL_MAP, REAGENTS, REAGENT_MAP, PRESETS, CLEANING_PRESETS, ATOM_HEX_CSS, solveReaction
 } from './data/chemistryData.js';
 import { ChemistryLab3D } from './scene/labScene.js';
 import { BohrAtom3D } from './scene/bohrScene.js';
@@ -374,7 +374,7 @@ function updateInspector() {
 function initControls() {
   const selA = document.getElementById('select-a');
   const selB = document.getElementById('select-b');
-  const groups = ['常見試劑/化合物', '全部 118 元素單質'];
+  const groups = ['居家清潔劑', '常見試劑/化合物', '全部 118 元素單質'];
 
   const populate = (sel, allowNone) => {
     sel.innerHTML = '';
@@ -417,6 +417,45 @@ function initControls() {
     });
     pGrid.appendChild(b);
   });
+
+  const cGrid = document.getElementById('cleaning-preset-grid');
+  const tGrid = document.getElementById('tip-preset-grid');
+  if (cGrid) cGrid.innerHTML = '';
+  if (tGrid) tGrid.innerHTML = '';
+
+  CLEANING_PRESETS.forEach(p => {
+    const isTip = p.label.startsWith('✅');
+    const isMyth = p.label.startsWith('💡');
+    const targetGrid = (isTip || isMyth) ? tGrid : cGrid;
+    if (!targetGrid) return;
+
+    const b = document.createElement('button');
+    b.className = isTip
+      ? 'btn btn-sm btn-tip-preset'
+      : isMyth
+        ? 'btn btn-sm btn-myth-preset'
+        : 'btn btn-sm btn-danger-preset';
+    const match = p.label.match(/^(\S+)\s+(.+)$/);
+    if (match) {
+      const iconSpan = document.createElement('span');
+      iconSpan.className = 'danger-icon';
+      iconSpan.textContent = match[1];
+      const textSpan = document.createElement('span');
+      textSpan.textContent = match[2];
+      b.append(iconSpan, textSpan);
+    } else {
+      b.textContent = p.label;
+    }
+    b.addEventListener('click', () => {
+      state.slotA = p.a;
+      state.slotB = p.b;
+      selA.value = p.a;
+      selB.value = p.b;
+      updateTray();
+      runReaction();
+    });
+    targetGrid.appendChild(b);
+  });
 }
 
 function updateTray() {
@@ -445,7 +484,36 @@ function syncDisplayMode() {
 function runReaction() {
   const rx = solveReaction(state.slotA, state.slotB, state.cond);
   state.currentRx = rx;
-  document.getElementById('rx-badge').textContent = rx.type;
+  const badgeEl = document.getElementById('rx-badge');
+  badgeEl.classList.toggle('badge-danger', Boolean(rx.danger));
+  const badgeMatch = rx.danger && rx.type.match(/^(\S+)\s+(.+)$/);
+  if (badgeMatch) {
+    badgeEl.innerHTML = `<span class="danger-icon">${badgeMatch[1]}</span><span>${badgeMatch[2]}</span>`;
+  } else {
+    badgeEl.textContent = rx.type;
+  }
+
+  // Show prominent "危險" / "小心" overlay directly inside the 3D animation viewport
+  const overlay = document.getElementById('danger-overlay');
+  const overlayIcon = document.getElementById('danger-overlay-icon');
+  const overlayText = document.getElementById('danger-overlay-text');
+  if (overlay && overlayIcon && overlayText) {
+    const typeStr = rx.type || '';
+    const isHighDanger = typeStr.includes('☠') || typeStr.includes('極度危險') || typeStr.includes('劇毒') || typeStr.includes('易燃');
+    const isCaution = Boolean(rx.danger) || typeStr.includes('⚠️');
+    overlay.classList.remove('hidden', 'danger-level-high', 'danger-level-warn');
+    if (isHighDanger) {
+      overlayIcon.textContent = '☠';
+      overlayText.textContent = '危險';
+      overlay.classList.add('danger-level-high');
+    } else if (isCaution) {
+      overlayIcon.textContent = '⚠️';
+      overlayText.textContent = '小心';
+      overlay.classList.add('danger-level-warn');
+    } else {
+      overlay.classList.add('hidden');
+    }
+  }
   document.getElementById('rx-title').textContent = rx.title;
   document.getElementById('rx-eq').innerHTML = rx.eqHtml;
   document.getElementById('rx-zh').textContent = rx.zhEq;
