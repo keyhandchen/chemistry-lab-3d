@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>希妤的實驗室｜國中化學 3D 寫實互動實驗室</title>
-  <script type="module" crossorigin src="./assets/index-Cv7Q_eUv.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BZAhZg25.css">
+  <script type="module" crossorigin src="./assets/index-lu5zfIxx.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CHzHumnf.css">
 </head>
 <body>
   <div class="app-shell">
@@ -25,6 +25,7 @@
           <button id="tab-pt" class="tab-btn">📋 元素週期表 × 3D 原子</button>
         </div>
         <button id="btn-theme" class="btn btn-sm" title="切換背景顏色（自動／淺色／深色）">🌓 自動</button>
+        <button id="btn-changelog" class="btn btn-sm" title="查看希妤的實驗室更新紀錄">📝 更新紀錄</button>
       </div>
     </header>
 
@@ -262,6 +263,68 @@
       <a class="footer-link" href="https://www.threads.com/@keyhand" target="_blank" rel="noopener noreferrer">Threads @keyhand</a>
     </footer>
   </div>
+
+  <!-- Changelog Modal -->
+  <dialog id="changelog-dialog" class="changelog-dialog" closedby="any">
+    <div class="changelog-head">
+      <strong>📝 更新紀錄</strong>
+      <button id="btn-close-changelog" class="btn btn-sm" type="button">✕ 關閉</button>
+    </div>
+    <div class="changelog-body">
+      <div class="changelog-item">
+        <div class="changelog-meta">
+          <span class="changelog-ver">v2.3</span>
+          <span class="changelog-date">2026-12-21</span>
+        </div>
+        <ul>
+          <li>新增「<strong>⚠️ 居家清潔危險混用警示</strong>」專區：漂白水＋鹽酸／白醋／檸檬酸／氨水／酒精／雙氧水／過碳酸鈉／洗碗精／熱水、通樂＋鋁、鹽酸＋氨水等 16 組危險情境。</li>
+          <li>新增「<strong>✅ 食用級實用清潔撇步 &amp; 迷思破解</strong>」獨立分區：小蘇打＋溫水、白醋＋食鹽、檸檬酸＋溫水、洗碗精＋小蘇打、太白粉水＋碘變藍黑等。</li>
+          <li>放大危險警示圖標，並於 3D 動畫畫面上方加入動態「<strong>☠ 危險</strong>」／「<strong>⚠️ 小心</strong>」提醒標籤與專屬 <code>toxic_gas</code> 毒氣煙霧動畫。</li>
+          <li>全面檢測 118 元素、139 試劑、56 組方程式配平與 38 顆一鍵按鈕（0 錯誤）。</li>
+        </ul>
+      </div>
+      <div class="changelog-item">
+        <div class="changelog-meta">
+          <span class="changelog-ver">v2.2</span>
+          <span class="changelog-date">2026-12-19</span>
+        </div>
+        <ul>
+          <li>升級 Three.js 3D 攝影棚級玻璃反光、杯口高光環與隨液體顏色變化的底座微光倒影。</li>
+          <li>移除多餘全螢幕折射通道，提升手機與一般筆電渲染流暢度（維持 12 FPS 清晰觀察）。</li>
+        </ul>
+      </div>
+      <div class="changelog-item">
+        <div class="changelog-meta">
+          <span class="changelog-ver">v2.1</span>
+          <span class="changelog-date">2026-12-17</span>
+        </div>
+        <ul>
+          <li>嚴格校正各反應溫度、顏色與描述（如大理石＋鹽酸微放熱 29°C、碳酸鈣高溫分解 900°C、鋁氧化膜／磷燃燒／鐵＋氯氣等）。</li>
+          <li>新增「<strong>🌓 自動／☀️ 淺色／🌙 深色</strong>」背景顏色切換，同步套用至介面、3D 實驗室與燒杯刻度線。</li>
+        </ul>
+      </div>
+      <div class="changelog-item">
+        <div class="changelog-meta">
+          <span class="changelog-ver">v2.0</span>
+          <span class="changelog-date">2026-12-07</span>
+        </div>
+        <ul>
+          <li>嚴格審查化學化合規則：修正貴金屬、銀、磷、鐵＋氯氣、氮＋氧、金屬＋碳與非金屬化合判定。</li>
+          <li>修復 360° 旋轉時燒杯液體顏色遮蔽問題，並於頁尾加入 Threads @keyhand 連結。</li>
+        </ul>
+      </div>
+      <div class="changelog-item">
+        <div class="changelog-meta">
+          <span class="changelog-ver">v1.0</span>
+          <span class="changelog-date">2026-12-01</span>
+        </div>
+        <ul>
+          <li>「希妤的實驗室」上線：完整 118 元素週期表、3D 波耳原子模型、教育部標準同音字中文＋美式女聲英文發音。</li>
+          <li>支援 3D 寫實實驗室與 3D 微觀分子球棍雙模式、即時溫度顯示、燒杯最終色澤標示與質量守恆檢查器。</li>
+        </ul>
+      </div>
+    </div>
+  </dialog>
 
 </body>
 </html>

@@ -155,6 +155,19 @@ document.getElementById('btn-theme')?.addEventListener('click', () => {
   applyTheme();
 });
 
+// Changelog Dialog
+const changelogDialog = document.getElementById('changelog-dialog');
+document.getElementById('btn-changelog')?.addEventListener('click', () => {
+  changelogDialog?.showModal();
+});
+document.getElementById('btn-close-changelog')?.addEventListener('click', () => {
+  changelogDialog?.close();
+});
+// Fallback backdrop click-to-close for browsers without closedby="any"
+changelogDialog?.addEventListener('click', (e) => {
+  if (e.target === changelogDialog) changelogDialog.close();
+});
+
 function ensureBohr3D() {
   if (!bohr3D) {
     bohr3D = new BohrAtom3D(document.getElementById('three-bohr-container'));
