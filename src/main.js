@@ -4,6 +4,7 @@ import {
 } from './data/chemistryData.js';
 import { ChemistryLab3D } from './scene/labScene.js';
 import { BohrAtom3D } from './scene/bohrScene.js';
+import { playReactionSound, stopReactionSound } from './audio/reactionAudio.js';
 
 const state = {
   tab: 'lab', // Start on 3D Lab so user immediately sees Three.js 3D scene!
@@ -557,6 +558,9 @@ function runReaction() {
   syncDisplayMode();
   updateTemperatureHUD();
   updateColorHUD();
+  if (hasInteracted) {
+    playReactionSound(rx, sfxEnabled);
+  }
 }
 
 function switchTab(tab) {
@@ -566,6 +570,7 @@ function switchTab(tab) {
   document.getElementById('tab-lab').classList.toggle('active', tab === 'lab');
   document.getElementById('tab-pt').classList.toggle('active', tab === 'pt');
   if (tab === 'pt') {
+    stopReactionSound();
     requestAnimationFrame(() => {
       ensureBohr3D();
       window.dispatchEvent(new Event('resize'));
@@ -596,10 +601,36 @@ document.getElementById('select-cond').addEventListener('change', e => {
   state.cond = e.target.value;
   runReaction();
 });
-document.getElementById('btn-run').addEventListener('click', runReaction);
+// Sound Effects State (Web Audio API, persisted in localStorage)
+let sfxEnabled = localStorage.getItem('xiyu-lab-sfx') !== 'off';
+let hasInteracted = false;
+const sfxBtn = document.getElementById('btn-sfx');
+function syncSfxBtn() {
+  if (sfxBtn) sfxBtn.textContent = sfxEnabled ? '🔊 音效開' : '🔇 音效關';
+}
+syncSfxBtn();
+sfxBtn?.addEventListener('click', () => {
+  hasInteracted = true;
+  sfxEnabled = !sfxEnabled;
+  localStorage.setItem('xiyu-lab-sfx', sfxEnabled ? 'on' : 'off');
+  syncSfxBtn();
+  if (sfxEnabled && state.currentRx) {
+    playReactionSound(state.currentRx, true);
+  } else {
+    stopReactionSound();
+  }
+});
+document.addEventListener('pointerdown', () => { hasInteracted = true; }, { once: true });
+
+document.getElementById('btn-run').addEventListener('click', () => {
+  hasInteracted = true;
+  runReaction();
+});
 document.getElementById('btn-replay').addEventListener('click', () => {
+  hasInteracted = true;
   lab3D.replay();
   updateTemperatureHUD();
+  if (state.currentRx) playReactionSound(state.currentRx, sfxEnabled);
 });
 document.getElementById('btn-swap').addEventListener('click', () => {
   if (state.slotB === 'NONE') return;
