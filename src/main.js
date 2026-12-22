@@ -4,7 +4,7 @@ import {
 } from './data/chemistryData.js';
 import { ChemistryLab3D } from './scene/labScene.js';
 import { BohrAtom3D } from './scene/bohrScene.js';
-import { playReactionSound, stopReactionSound } from './audio/reactionAudio.js';
+import { playReactionSound, stopReactionSound, syncReactionSound } from './audio/reactionAudio.js';
 
 const state = {
   tab: 'lab', // Start on 3D Lab so user immediately sees Three.js 3D scene!
@@ -493,6 +493,9 @@ function syncDisplayMode() {
     document.getElementById('hud-mode').textContent = '🧪 3D 寫實實驗室｜12 FPS 物理光影與折射';
     lab3D.setMode('macro');
   }
+  if (hasInteracted && state.currentRx) {
+    playReactionSound(state.currentRx, sfxEnabled, state.sceneMode);
+  }
 }
 
 function runReaction() {
@@ -558,9 +561,6 @@ function runReaction() {
   syncDisplayMode();
   updateTemperatureHUD();
   updateColorHUD();
-  if (hasInteracted) {
-    playReactionSound(rx, sfxEnabled);
-  }
 }
 
 function switchTab(tab) {
@@ -615,7 +615,7 @@ sfxBtn?.addEventListener('click', () => {
   localStorage.setItem('xiyu-lab-sfx', sfxEnabled ? 'on' : 'off');
   syncSfxBtn();
   if (sfxEnabled && state.currentRx) {
-    playReactionSound(state.currentRx, true);
+    playReactionSound(state.currentRx, true, state.sceneMode);
   } else {
     stopReactionSound();
   }
@@ -630,7 +630,7 @@ document.getElementById('btn-replay').addEventListener('click', () => {
   hasInteracted = true;
   lab3D.replay();
   updateTemperatureHUD();
-  if (state.currentRx) playReactionSound(state.currentRx, sfxEnabled);
+  if (state.currentRx) playReactionSound(state.currentRx, sfxEnabled, state.sceneMode);
 });
 document.getElementById('btn-swap').addEventListener('click', () => {
   if (state.slotB === 'NONE') return;
@@ -698,6 +698,7 @@ function animate(now) {
   if (state.tab === 'lab') {
     lab3D.render(dt);
     updateTemperatureHUD();
+    syncReactionSound(lab3D.elapsed, state.sceneMode, sfxEnabled);
   } else if (bohr3D) {
     bohr3D.render(dt);
   }
