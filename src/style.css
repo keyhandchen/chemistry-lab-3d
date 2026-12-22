@@ -251,13 +251,15 @@ body {
 }
 .viewport-wrap {
   position: relative;
+  display: flex;
+  flex-direction: column;
   border-radius: 12px;
   overflow: hidden;
   border: 1px solid var(--border);
   background: #0b101b;
-  min-height: 440px;
 }
 #three-lab-container {
+  position: relative;
   width: 100%;
   height: 440px;
   cursor: grab;
@@ -283,63 +285,63 @@ body {
   backdrop-filter: blur(6px);
 }
 
+/* Always-independent HUD bar above the 3D canvas — NEVER overlaps on any screen size */
+.viewport-top-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--card-2);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
 .danger-overlay {
-  position: absolute;
-  top: 16px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 5;
-  pointer-events: none;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   padding: 6px 18px;
   border-radius: 999px;
   font-weight: 800;
-  font-size: 20px;
+  font-size: 19px;
   letter-spacing: 0.12em;
-  backdrop-filter: blur(8px);
   border: 2px solid transparent;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+  flex-shrink: 0;
 }
 .danger-overlay-icon {
   font-size: 1.25em;
   line-height: 1;
 }
 .danger-level-high {
-  background: rgba(185, 28, 28, 0.88);
+  background: rgba(185, 28, 28, 0.92);
   color: #ffffff;
   border-color: #fca5a5;
   animation: dangerPulse 1.6s ease-in-out infinite;
 }
 .danger-level-warn {
-  background: rgba(217, 119, 6, 0.9);
+  background: rgba(217, 119, 6, 0.92);
   color: #ffffff;
   border-color: #fde68a;
   animation: dangerPulse 2.2s ease-in-out infinite;
 }
 @keyframes dangerPulse {
-  0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.96; }
-  50% { transform: translateX(-50%) scale(1.06); opacity: 1; }
+  0%, 100% { transform: scale(1); opacity: 0.95; }
+  50% { transform: scale(1.05); opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
   .danger-level-high, .danger-level-warn { animation: none; }
 }
 
-.viewport-top-hud {
-  display: contents;
-}
 .color-widget {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  max-width: 240px;
+  flex: 1 1 180px;
+  min-width: 0;
   padding: 8px 12px;
   border-radius: 10px;
-  background: var(--hud-bg);
+  background: var(--card);
   border: 1px solid var(--border);
-  backdrop-filter: blur(8px);
-  pointer-events: none;
   display: flex;
   flex-direction: column;
   gap: 5px;
@@ -362,19 +364,16 @@ body {
   font-weight: 600;
   color: var(--fg);
   line-height: 1.3;
+  word-break: break-word;
 }
 
 .temp-widget {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  min-width: 150px;
-  padding: 9px 12px;
+  flex: 0 1 190px;
+  min-width: 148px;
+  padding: 8px 12px;
   border-radius: 10px;
-  background: var(--hud-bg);
+  background: var(--card);
   border: 1px solid var(--border);
-  backdrop-filter: blur(8px);
-  pointer-events: none;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -418,36 +417,28 @@ body {
   transition: width 0.12s linear, background-color 0.2s ease;
 }
 
-/* Mobile Responsive Fix: stack top HUD cards cleanly above canvas with zero overlap */
+/* Mobile Responsive Fix: stack top HUD items cleanly, each in its own dedicated row/cell */
 @media (max-width: 680px) {
-  .viewport-wrap {
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-  }
   .viewport-top-hud {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 8px;
     padding: 8px;
-    background: var(--card-2);
-    border-bottom: 1px solid var(--border);
   }
   .color-widget,
   .temp-widget {
-    position: static;
-    top: auto;
-    left: auto;
-    right: auto;
+    flex: none;
     min-width: 0;
-    max-width: none;
     padding: 7px 9px;
-    backdrop-filter: none;
-    background: var(--card);
+  }
+  .danger-overlay {
+    grid-column: 1 / -1;
+    order: -1;
+    font-size: 16px;
+    padding: 6px 14px;
   }
   .color-label {
     font-size: 11px;
-    word-break: break-word;
   }
   .temp-header {
     flex-wrap: wrap;
@@ -459,11 +450,6 @@ body {
   }
   #three-lab-container {
     height: 360px;
-  }
-  .danger-overlay {
-    top: 98px;
-    font-size: 16px;
-    padding: 5px 14px;
   }
   .viewport-hud {
     bottom: 8px;
