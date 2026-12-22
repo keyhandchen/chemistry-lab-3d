@@ -326,6 +326,9 @@ body {
   .danger-level-high, .danger-level-warn { animation: none; }
 }
 
+.viewport-top-hud {
+  display: contents;
+}
 .color-widget {
   position: absolute;
   top: 12px;
@@ -413,6 +416,65 @@ body {
   border-radius: 999px;
   background: #38bdf8;
   transition: width 0.12s linear, background-color 0.2s ease;
+}
+
+/* Mobile Responsive Fix: stack top HUD cards cleanly above canvas with zero overlap */
+@media (max-width: 680px) {
+  .viewport-wrap {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .viewport-top-hud {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 8px;
+    background: var(--card-2);
+    border-bottom: 1px solid var(--border);
+  }
+  .color-widget,
+  .temp-widget {
+    position: static;
+    top: auto;
+    left: auto;
+    right: auto;
+    min-width: 0;
+    max-width: none;
+    padding: 7px 9px;
+    backdrop-filter: none;
+    background: var(--card);
+  }
+  .color-label {
+    font-size: 11px;
+    word-break: break-word;
+  }
+  .temp-header {
+    flex-wrap: wrap;
+    gap: 4px;
+    font-size: 10.5px;
+  }
+  .temp-value {
+    font-size: 17px;
+  }
+  #three-lab-container {
+    height: 360px;
+  }
+  .danger-overlay {
+    top: 98px;
+    font-size: 16px;
+    padding: 5px 14px;
+  }
+  .viewport-hud {
+    bottom: 8px;
+    left: 8px;
+    right: 8px;
+    gap: 6px;
+  }
+  .hud-chip {
+    font-size: 10.5px;
+    padding: 3px 7px;
+  }
 }
 
 .info-stack { display: flex; flex-direction: column; gap: 12px; }

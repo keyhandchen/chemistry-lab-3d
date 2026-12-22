@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>希妤的實驗室｜國中化學 3D 寫實互動實驗室</title>
-  <script type="module" crossorigin src="./assets/index-lu5zfIxx.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CHzHumnf.css">
+  <script type="module" crossorigin src="./assets/index-Cw98YnWz.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D-aZjJ4Q.css">
 </head>
 <body>
   <div class="app-shell">
@@ -120,29 +120,31 @@
 
         <div class="stage-grid">
           <div class="viewport-wrap">
+            <div class="viewport-top-hud">
+              <div class="color-widget" aria-live="polite">
+                <div class="temp-header">
+                  <span>🎨 燒杯最終色澤</span>
+                </div>
+                <div class="color-row">
+                  <span id="color-swatch" class="color-swatch"></span>
+                  <span id="color-label" class="color-label">白色立方結晶</span>
+                </div>
+              </div>
+              <div class="temp-widget" aria-live="polite">
+                <div class="temp-header">
+                  <span>🌡️ 反應溫度</span>
+                  <span id="temp-tag" class="temp-tag">放熱 ↑</span>
+                </div>
+                <div id="temp-value" class="temp-value">25.0 °C</div>
+                <div class="temp-bar-track">
+                  <div id="temp-bar-fill" class="temp-bar-fill"></div>
+                </div>
+              </div>
+            </div>
             <div id="three-lab-container"></div>
             <div id="danger-overlay" class="danger-overlay hidden" role="alert" aria-live="assertive">
               <span id="danger-overlay-icon" class="danger-overlay-icon">☠</span>
               <span id="danger-overlay-text" class="danger-overlay-text">危險</span>
-            </div>
-            <div class="color-widget" aria-live="polite">
-              <div class="temp-header">
-                <span>🎨 燒杯最終色澤</span>
-              </div>
-              <div class="color-row">
-                <span id="color-swatch" class="color-swatch"></span>
-                <span id="color-label" class="color-label">白色立方結晶</span>
-              </div>
-            </div>
-            <div class="temp-widget" aria-live="polite">
-              <div class="temp-header">
-                <span>🌡️ 反應溫度</span>
-                <span id="temp-tag" class="temp-tag">放熱 ↑</span>
-              </div>
-              <div id="temp-value" class="temp-value">25.0 °C</div>
-              <div class="temp-bar-track">
-                <div id="temp-bar-fill" class="temp-bar-fill"></div>
-              </div>
             </div>
             <div class="viewport-hud">
               <span id="hud-mode" class="hud-chip">🧪 3D 實景模式｜12 FPS 慢速清晰觀察</span>
