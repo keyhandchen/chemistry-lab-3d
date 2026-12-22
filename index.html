@@ -74,26 +74,48 @@
           </div>
         </div>
 
-        <!-- Presets -->
-        <div class="card" style="display:flex; flex-direction:column; gap:12px;">
-          <div>
-            <strong style="font-size:14px">🔥 國中必考經典實驗（點選即看 3D 實景）</strong>
+        <!-- Presets (Collapsible Accordions) -->
+        <div class="card preset-accordion-card">
+          <details class="preset-accordion" open>
+            <summary class="preset-summary">
+              <span class="preset-summary-title">
+                <span>🔥 國中必考經典實驗（點選即看 3D 實景）</span>
+              </span>
+              <span class="preset-summary-meta">
+                <span class="preset-count">14 組</span>
+                <span class="preset-chevron" aria-hidden="true">▸</span>
+              </span>
+            </summary>
             <div id="preset-grid" class="preset-wrap"></div>
-          </div>
-          <div style="padding-top:10px; border-top:1px solid var(--border);">
-            <strong style="font-size:14px; color:#f87171; display:inline-flex; align-items:center; gap:6px;">
-              <span class="danger-icon danger-icon-lg">⚠️</span>
-              居家清潔危險混用警示（做家事千萬別亂混！）
-            </strong>
+          </details>
+
+          <details class="preset-accordion preset-accordion-danger">
+            <summary class="preset-summary">
+              <span class="preset-summary-title" style="color:#f87171;">
+                <span class="danger-icon danger-icon-lg">⚠️</span>
+                <span>居家清潔危險混用警示（做家事千萬別亂混！）</span>
+              </span>
+              <span class="preset-summary-meta">
+                <span class="preset-count preset-count-danger">17 組</span>
+                <span class="preset-chevron" aria-hidden="true">▸</span>
+              </span>
+            </summary>
             <div id="cleaning-preset-grid" class="preset-wrap"></div>
-          </div>
-          <div style="padding-top:10px; border-top:1px solid var(--border);">
-            <strong style="font-size:14px; color:#22c55e; display:inline-flex; align-items:center; gap:6px;">
-              <span class="danger-icon">✅</span>
-              食用級實用清潔撇步 & 迷思破解
-            </strong>
+          </details>
+
+          <details class="preset-accordion preset-accordion-tip">
+            <summary class="preset-summary">
+              <span class="preset-summary-title" style="color:#22c55e;">
+                <span class="danger-icon">✅</span>
+                <span>食用級實用清潔撇步 & 迷思破解</span>
+              </span>
+              <span class="preset-summary-meta">
+                <span class="preset-count preset-count-tip">7 組</span>
+                <span class="preset-chevron" aria-hidden="true">▸</span>
+              </span>
+            </summary>
             <div id="tip-preset-grid" class="preset-wrap"></div>
-          </div>
+          </details>
         </div>
       </div>
 
